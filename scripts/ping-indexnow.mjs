@@ -16,7 +16,7 @@ async function pingIndexNow() {
     const guides = JSON.parse(fs.readFileSync(guidesPath, 'utf8'));
 
     const HOST = 'teletravail-confort.com';
-    const INDEXNOW_KEY = 'b3d4f8e1a7c5416298e3d0c2b5f7194a';
+    const INDEXNOW_KEY = 'e824c953a26f48969d04b73e15a2f69c';
     const KEY_LOCATION = `https://${HOST}/${INDEXNOW_KEY}.txt`;
     const baseUrl = `https://${HOST}`;
 
