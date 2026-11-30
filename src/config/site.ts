@@ -11,9 +11,9 @@ export const SITE_CONFIG = {
     "Guides d'achat complets, comparatifs clairs et sélections d'équipements pour aménager votre espace de télétravail : bureaux assis-debout, chaises ergonomiques, bras d'écrans, éclairages screenbars et accessoires de posture.",
 
   // Identité éditoriale & E-E-A-T
-  author: "L'Équipe Télétravail Confort",
-  authorRole: "Pôle Éditorial & Tests Matériel Indépendants",
-  authorBio: "Collectif de passionnés d'ergonomie et de télétravailleurs réunis pour tester en conditions réelles le mobilier de bureau, les assises et les accessoires de posture sans compromis commercial.",
+  author: "Maxime Girard",
+  authorRole: "Consultant Ergonomie Posturale & Home-Office",
+  authorBio: "Télétravailleur longue distance depuis 7 ans et passionné d'ergonomie biomécanique, Maxime évalue bureaux assis-debout, assises dynamiques et accessoires pour éliminer les douleurs de posture et préserver la santé au travail.",
   publisher: "Télétravail Confort Média",
   foundingYear: 2026,
 
