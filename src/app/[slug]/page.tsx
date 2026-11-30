@@ -73,7 +73,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description: cleanDesc,
     },
     robots: {
-      index: false,
+      index: true,
       follow: true,
     },
   };
