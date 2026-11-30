@@ -1,15 +1,9 @@
 import type { Metadata } from "next";
-import { Fredoka, Plus_Jakarta_Sans } from "next/font/google";
+import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { SITE_CONFIG } from "@/config/site";
-
-const fredoka = Fredoka({
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-fredoka",
-});
 
 const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -72,7 +66,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="fr" className={`${fredoka.variable} ${jakarta.variable}`}>
+    <html lang="fr" className={`${jakarta.variable}`}>
       <head>
         {/* LLM & AI Search discovery */}
         <link rel="alternate" type="text/markdown" href="/llms.txt" title="LLM Context" />

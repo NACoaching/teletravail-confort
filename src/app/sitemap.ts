@@ -61,5 +61,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
-  return [...staticPages, ...productPages, ...guidePages, ...categoryPages];
+  // Focus SEO 100% sur Guides et Catégories piliers
+  return [...staticPages, ...guidePages, ...categoryPages];
 }

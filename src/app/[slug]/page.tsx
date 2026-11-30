@@ -72,6 +72,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title: `${product.title} - ${SITE_CONFIG.name}`,
       description: cleanDesc,
     },
+    robots: {
+      index: false,
+      follow: true,
+    },
   };
 }
 

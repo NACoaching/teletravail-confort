@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 @theme {
-  --font-titre: "DM Serif Display", Georgia, serif;
+  --font-titre: var(--font-sans), system-ui, sans-serif;
   --font-sans: var(--font-sans), system-ui, sans-serif;
 
   --color-fond: #f8fafc;
@@ -44,7 +44,8 @@
   }
 
   h1, h2, h3, h4, .titre {
-    font-family: "DM Serif Display", Georgia, serif;
+    font-family: var(--font-sans), system-ui, sans-serif;
+    font-weight: 700;
     color: #0f172a;
     letter-spacing: -0.01em;
   }
