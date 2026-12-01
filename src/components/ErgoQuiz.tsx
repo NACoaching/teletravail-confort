@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { products } from "@/lib/data";
 import { Product } from "@/lib/types";
+import { buildAmazonAffiliateUrl } from "@/config/affiliate";
 
 interface QuizState {
   priority: string;
@@ -530,7 +531,7 @@ export default function ErgoQuiz() {
                       Détails & Avis
                     </Link>
                     <a
-                      href={prod.affiliateUrl}
+                      href={buildAmazonAffiliateUrl(prod.affiliateUrl)}
                       target="_blank"
                       rel="nofollow sponsored noopener noreferrer"
                       data-product-name={prod.title}
