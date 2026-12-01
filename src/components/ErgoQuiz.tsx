@@ -532,7 +532,7 @@ export default function ErgoQuiz() {
                     <a
                       href={prod.affiliateUrl}
                       target="_blank"
-                      rel="noopener noreferrer nofollow"
+                      rel="nofollow sponsored noopener noreferrer"
                       data-product-name={prod.title}
                       data-asin={prod.amazonAsin}
                       className="flex-1 inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-gradient-to-r from-blue-600 via-indigo-600 to-blue-700 text-white text-xs font-black hover:brightness-105 shadow-xs transition-all"

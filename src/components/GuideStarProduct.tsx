@@ -30,7 +30,7 @@ export default function GuideStarProduct({ product }: GuideStarProductProps) {
           <span>Notre Recommandation en Bref</span>
         </span>
         <span className="text-xs text-slate-500 font-medium hidden sm:inline">
-          Testé & validé par l&apos;équipe
+          Sélectionné &amp; analysé par l&apos;équipe
         </span>
       </div>
 
@@ -116,7 +116,7 @@ export default function GuideStarProduct({ product }: GuideStarProductProps) {
 
           <p className="text-[10px] text-center sm:text-left text-slate-500 flex items-center justify-center sm:justify-start gap-1">
             <ShieldCheck className="w-3 h-3 text-emerald-600" />
-            <span>Tarifs vérifiés & commande sécurisée sur Amazon.fr</span>
+            <span>Prix et disponibilité susceptibles d&apos;évoluer sur Amazon.fr</span>
           </p>
         </div>
       </div>

@@ -221,7 +221,7 @@ export default function HomePage() {
           <div>
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold uppercase tracking-wider mb-2">
               <Star className="w-3.5 h-3.5 text-emerald-600 fill-emerald-600" />
-              <span>Sélection Vérifiée Amazon</span>
+              <span>Sélection Ergonomie</span>
             </div>
             <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
               Les références les plus fiables en 2026

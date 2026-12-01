@@ -41,7 +41,7 @@ export default function TopThreePodium({ products, categoryName }: TopThreePodiu
     {
       product: topPick,
       label: "Choix N°1 de la Rédaction",
-      tagline: "Le plus plébiscité & testé",
+      tagline: "Le plus plébiscité",
       icon: Trophy,
       badgeStyle: "bg-amber-100 text-amber-900 border-amber-300",
       cardBorder: "border-amber-300 ring-2 ring-amber-100 bg-white",

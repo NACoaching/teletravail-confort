@@ -21,7 +21,7 @@ export const SITE_CONFIG = {
   contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "contact.nacoaching@gmail.com",
 
   // Programme Partenaires Amazon
-  amazonTag: process.env.NEXT_PUBLIC_AMAZON_TAG || "teletravailconfort-21",
+  amazonTag: process.env.NEXT_PUBLIC_AMAZON_TAG || "t351l351-travail-confort-21",
   amazonMarketplace: "amazon.fr",
 
   // SEO & Indexation Google Search Console (à remplir après création de la propriété)
@@ -29,7 +29,7 @@ export const SITE_CONFIG = {
 
   // Déclaration légale obligatoire Amazon
   affiliateDisclaimer:
-    "En tant que Partenaire Amazon, Télétravail Confort réalise un bénéfice sur les achats remplissant les conditions requises. Les prix et la disponibilité des produits sont soumis à variations sur Amazon.",
+    "En tant que Partenaire Amazon, Télétravail Confort réalise un bénéfice sur les achats remplissant les conditions requises. Les prix et disponibilités indiqués sont donnés à titre indicatif et susceptibles d'évoluer sur Amazon.fr.",
 
   // Palette & Ambiance Ergonomie, Clarté & Focus
   theme: {

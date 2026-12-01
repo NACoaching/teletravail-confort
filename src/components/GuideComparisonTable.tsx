@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Star, ExternalLink, Table2 } from "lucide-react";
 import { Product } from "@/lib/types";
+import { buildAmazonAffiliateUrl } from "@/config/affiliate";
 
 interface GuideComparisonTableProps {
   products: Product[];
@@ -60,7 +61,7 @@ export default function GuideComparisonTable({ products, guideTitle }: GuideComp
       <div className="md:hidden space-y-3">
         {tableProducts.map((p, idx) => {
           const badge = getRankBadge(idx);
-          const amazonUrl = p.affiliateUrl || `https://www.amazon.fr/dp/${p.amazonAsin || ""}?tag=teletravailconfort-21`;
+          const amazonUrl = buildAmazonAffiliateUrl(p.affiliateUrl || p.amazonAsin || "");
 
           return (
             <div
@@ -135,7 +136,7 @@ export default function GuideComparisonTable({ products, guideTitle }: GuideComp
               <a
                 href={amazonUrl}
                 target="_blank"
-                rel="noopener noreferrer nofollow"
+                rel="nofollow sponsored noopener noreferrer"
                 data-affiliate-link="true"
                 data-product-name={p.title}
                 data-site="teletravail-confort.com"
@@ -166,7 +167,7 @@ export default function GuideComparisonTable({ products, guideTitle }: GuideComp
           <tbody className="divide-y divide-[#f0e7dd] text-xs text-[#241b16]">
             {tableProducts.map((p, idx) => {
               const badge = getRankBadge(idx);
-              const amazonUrl = p.affiliateUrl || `https://www.amazon.fr/dp/${p.amazonAsin || ""}?tag=teletravailconfort-21`;
+              const amazonUrl = buildAmazonAffiliateUrl(p.affiliateUrl || p.amazonAsin || "");
 
               return (
                 <tr
@@ -243,7 +244,7 @@ export default function GuideComparisonTable({ products, guideTitle }: GuideComp
                     <a
                       href={amazonUrl}
                       target="_blank"
-                      rel="noopener noreferrer nofollow"
+                      rel="nofollow sponsored noopener noreferrer"
                       data-affiliate-link="true"
                       data-product-name={p.title}
                       data-site="teletravail-confort.com"

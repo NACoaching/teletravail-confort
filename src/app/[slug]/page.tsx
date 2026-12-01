@@ -308,7 +308,7 @@ export default async function ProductDetailPage({ params }: Props) {
                 <Star className="w-4 h-4 fill-[#d97706] text-[#d97706]" />
                 <span>{product.rating} / 5</span>
                 <span className="text-[#9c8a80]">
-                  ({product.reviewCount.toLocaleString("fr-FR")} avis vérifiés Amazon)
+                  ({product.reviewCount.toLocaleString("fr-FR")} avis utilisateurs)
                 </span>
               </div>
             </div>
@@ -328,7 +328,7 @@ export default async function ProductDetailPage({ params }: Props) {
               <div className="titre text-2xl font-bold text-[#3d2f2a] flex items-baseline gap-2">
                 <span>{product.priceIndication}</span>
                 <span className="text-xs font-normal text-[#9c8a80]">
-                  (selon offres Amazon)
+                  (indicatif, susceptible d&apos;évoluer sur Amazon.fr)
                 </span>
               </div>
             </div>

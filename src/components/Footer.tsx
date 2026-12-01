@@ -118,7 +118,7 @@ export default function Footer() {
             </span>
             <span className="inline-flex items-center gap-1 text-slate-400">
               <Sparkles className="w-3.5 h-3.5 text-blue-400" />
-              Tests Produits Réels
+              Analyses Comparatives
             </span>
           </div>
         </div>
