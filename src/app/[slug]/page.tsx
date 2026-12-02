@@ -104,11 +104,7 @@ export default async function ProductDetailPage({ params }: Props) {
   const category = getCategoryBySlug(product.categorySlug);
   const categoryName = category?.name || product.categorySlug;
 
-  // Extract clean numerical price for Google Merchant/Product schema
-  const priceMatch = product.priceIndication.match(/\d+(?:[.,]\d+)?/);
-  const parsedPrice = priceMatch ? priceMatch[0].replace(",", ".") : "15";
-
-  // Google Merchant Listings require SKU to be maximum 50 characters
+  // Identifiant SKU (max 50 caractères)
   const rawSku = (product.amazonAsin || product.id || product.slug || "SKU").trim();
   const safeSku = rawSku.length > 50 ? rawSku.slice(0, 50).replace(/-+$/, "") : rawSku;
 
@@ -127,55 +123,7 @@ export default async function ProductDetailPage({ params }: Props) {
       "@type": "Brand",
       name: product.brand,
     },
-    offers: {
-      "@type": "Offer",
-      priceCurrency: "EUR",
-      price: parsedPrice,
-      priceValidUntil: "2027-12-31",
-      validFrom: product.updatedAt ? `${product.updatedAt}T00:00:00Z` : "2026-01-01T00:00:00Z",
-      itemCondition: "https://schema.org/NewCondition",
-      availability: "https://schema.org/InStock",
-      url: product.affiliateUrl,
-      seller: {
-        "@type": "Organization",
-        name: "Amazon",
-      },
-      shippingDetails: {
-        "@type": "OfferShippingDetails",
-        shippingRate: {
-          "@type": "MonetaryAmount",
-          value: "0.00",
-          currency: "EUR",
-        },
-        shippingDestination: {
-          "@type": "DefinedRegion",
-          addressCountry: "FR",
-        },
-        deliveryTime: {
-          "@type": "ShippingDeliveryTime",
-          handlingTime: {
-            "@type": "QuantitativeValue",
-            minValue: 0,
-            maxValue: 1,
-            unitCode: "DAY",
-          },
-          transitTime: {
-            "@type": "QuantitativeValue",
-            minValue: 1,
-            maxValue: 3,
-            unitCode: "DAY",
-          },
-        },
-      },
-      hasMerchantReturnPolicy: {
-        "@type": "MerchantReturnPolicy",
-        applicableCountry: "FR",
-        returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
-        merchantReturnDays: 30,
-        returnMethod: "https://schema.org/ReturnByMail",
-        returnFees: "https://schema.org/FreeReturn",
-      },
-    },
+
 
   };
 
@@ -317,7 +265,7 @@ export default async function ProductDetailPage({ params }: Props) {
             />
             <p className="text-[11px] text-center text-[#9c8a80] flex items-center justify-center gap-1.5">
               <Shield className="w-3.5 h-3.5 text-[#4a7560]" />
-              <span>Commande sécurisée & livraison rapide via Amazon</span>
+              <span>Consulter le prix, la disponibilité et la livraison sur Amazon.fr</span>
             </p>
           </div>
         </div>
