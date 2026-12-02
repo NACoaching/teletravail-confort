@@ -123,12 +123,7 @@ export default function TopThreePodium({ products, categoryName }: TopThreePodiu
                   <span className="text-[11px] font-bold uppercase tracking-wider text-blue-600">
                     {product.brand}
                   </span>
-                  <span className="text-gray-300">•</span>
-                  <div className="flex items-center gap-1 text-[11px] text-slate-500">
-                    <Star className="w-3.5 h-3.5 text-amber-500 fill-amber-400" />
-                    <span className="font-bold text-slate-900">{product.rating}</span>
-                    <span>({product.reviewCount.toLocaleString("fr-FR")})</span>
-                  </div>
+
                 </div>
 
                 <Link

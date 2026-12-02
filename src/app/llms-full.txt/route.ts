@@ -19,7 +19,6 @@ export async function GET() {
       full += `- **Marque** : ${p.brand}\n`;
       full += `- **URL Canonique** : ${SITE_CONFIG.domain}/${p.slug}\n`;
       full += `- **Budget indicatif** : ${p.priceIndication}\n`;
-      full += `- **Note ergonomie** : ${p.rating}/5 (${p.reviewCount} retours d'expérience)\n`;
       full += `- **Description** : ${p.description}\n\n`;
 
       if (p.pros && p.pros.length > 0) {
@@ -58,11 +57,11 @@ export async function GET() {
       );
       if (featured.length > 0) {
         full += '#### Modèles Sélectionnés & Comparatif Synthétique :\n';
-        full += '| Modèle Recommandé | Note | Budget | Rôle clé |\n';
+        full += '| Modèle Recommandé | Sélection | Budget | Rôle clé |\n';
         full += '| :--- | :---: | :---: | :--- |\n';
         featured.forEach((fp) => {
           const role = fp.slug === g.starProductSlug ? '🏆 Choix N°1 Rédaction' : (fp.tagline || 'Modèle recommandé');
-          full += `| [${fp.title}](${SITE_CONFIG.domain}/${fp.slug}) | ${fp.rating}/5 | ${fp.priceIndication || 'Voir offre'} | ${role.replace(/\|/g, '-')} |\n`;
+          full += `| [${fp.title}](${SITE_CONFIG.domain}/${fp.slug}) | ${fp.badge || 'Sélection 2026'} | ${fp.priceIndication || 'Voir offre'} | ${role.replace(/\|/g, '-')} |\n`;
         });
         full += '\n';
       }

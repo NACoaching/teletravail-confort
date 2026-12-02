@@ -58,13 +58,9 @@ export default function GuideStarProduct({ product }: GuideStarProductProps) {
               <span className="font-extrabold text-blue-600 uppercase tracking-wider">
                 {product.brand}
               </span>
-              <div className="flex items-center gap-1 text-amber-600 font-bold bg-amber-50 px-2 py-0.5 rounded-full border border-amber-200/60">
-                <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
-                <span className="text-slate-900">{product.rating} / 5</span>
-                <span className="text-slate-500 text-[10px]">
-                  ({product.reviewCount.toLocaleString("fr-FR")} avis)
-                </span>
-              </div>
+              <span className="text-[11px] font-bold text-blue-700 bg-blue-50 px-2.5 py-0.5 rounded-full border border-blue-200">
+                Coup de Cœur Ergonomie
+              </span>
             </div>
 
             <h3 className="titre text-xl sm:text-2xl font-bold text-slate-900 leading-snug">
@@ -91,7 +87,7 @@ export default function GuideStarProduct({ product }: GuideStarProductProps) {
           {/* Pricing & CTA Button */}
           <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 border-t border-slate-200">
             <div>
-              <div className="text-[11px] text-slate-500">Fourchette constatée :</div>
+              <div className="text-[11px] text-slate-500">Budget indicatif :</div>
               <div className="titre text-xl font-bold text-slate-900">
                 {product.priceIndication}
               </div>

@@ -36,7 +36,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const product = getProductBySlug(slug);
   if (!product) return {};
 
-  const cleanDesc = `${product.title} (${product.brand}) : découvrez notre test complet, points forts, caractéristiques et prix (${product.priceIndication}). Noté ${product.rating}/5 par ${product.reviewCount} avis utilisateurs.`;
+  const cleanDesc = `${product.title} (${product.brand}) : découvrez notre test complet, points forts, caractéristiques et budget indicatif (${product.priceIndication}).`;
 
   return {
     title: `${product.title} : Avis, Test & Prix 2026 | ${SITE_CONFIG.name}`,
@@ -176,28 +176,7 @@ export default async function ProductDetailPage({ params }: Props) {
         returnFees: "https://schema.org/FreeReturn",
       },
     },
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: product.rating.toString(),
-      bestRating: "5",
-      worstRating: "1",
-      ratingCount: product.reviewCount.toString(),
-    },
-    review: {
-      "@type": "Review",
-      reviewRating: {
-        "@type": "Rating",
-        ratingValue: product.rating.toString(),
-        bestRating: "5",
-        worstRating: "1",
-      },
-      author: {
-        "@type": "Person",
-        name: SITE_CONFIG.author,
-      },
-      datePublished: product.updatedAt || "2026-11-05",
-      reviewBody: product.verdict,
-    },
+
   };
 
   const jsonLdBreadcrumb = {
@@ -240,8 +219,8 @@ export default async function ProductDetailPage({ params }: Props) {
       answer: `Ce que l'on apprécie : ${product.pros.join(", ")}. À prendre en compte : ${product.cons.join(", ")}.`,
     },
     {
-      question: `Quel est le prix constaté et où commander ${product.title} ?`,
-      answer: `La fourchette de prix généralement observée est de ${product.priceIndication} (selon les offres en cours sur Amazon). La commande s'effectue via Amazon.fr avec expédition rapide et garantie de retour.`,
+      question: `Quel budget prévoir et où commander ${product.title} ?`,
+      answer: `Le budget indicatif généralement observé est de ${product.priceIndication}. Pour consulter le tarif exact et la disponibilité en temps réel, rendez-vous directement sur Amazon.fr.`,
     },
   ];
 
@@ -304,13 +283,9 @@ export default async function ProductDetailPage({ params }: Props) {
               <span className="font-bold text-blue-600 tracking-wider uppercase">
                 {product.brand}
               </span>
-              <div className="flex items-center gap-1 text-[#d97706] font-semibold">
-                <Star className="w-4 h-4 fill-[#d97706] text-[#d97706]" />
-                <span>{product.rating} / 5</span>
-                <span className="text-[#9c8a80]">
-                  ({product.reviewCount.toLocaleString("fr-FR")} avis utilisateurs)
-                </span>
-              </div>
+              <span className="text-[11px] font-bold text-blue-700 bg-blue-50 px-2.5 py-0.5 rounded-full border border-blue-200">
+                Sélection Ergonomie
+              </span>
             </div>
 
             <h1 className="titre text-2xl sm:text-3xl font-bold text-[#3d2f2a] leading-tight mb-3">
@@ -323,12 +298,12 @@ export default async function ProductDetailPage({ params }: Props) {
 
             <div className="p-4 rounded-[1.5rem] bg-[#f8f1ea] border border-[#efe4da] mb-6">
               <div className="text-xs text-[#75645b] mb-1">
-                Fourchette de prix constatée :
+                Budget indicatif :
               </div>
               <div className="titre text-2xl font-bold text-[#3d2f2a] flex items-baseline gap-2">
                 <span>{product.priceIndication}</span>
                 <span className="text-xs font-normal text-[#9c8a80]">
-                  (indicatif, susceptible d&apos;évoluer sur Amazon.fr)
+                  (estimation — voir le prix exact sur Amazon.fr)
                 </span>
               </div>
             </div>

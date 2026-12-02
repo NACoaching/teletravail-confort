@@ -506,13 +506,11 @@ export default function ErgoQuiz() {
                             {prod.title}
                           </Link>
                         </h4>
-                        <div className="flex items-center gap-1.5 mt-1 text-xs text-amber-500 font-bold">
-                          <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
-                          <span>{prod.rating}/5</span>
-                          <span className="text-slate-400 font-normal">
-                            ({prod.reviewCount?.toLocaleString("fr-FR")} avis)
+                        {prod.subCategoryLabel && (
+                          <span className="inline-block mt-1 text-[10px] font-semibold text-slate-600 bg-slate-50 px-2 py-0.5 rounded-full border border-slate-200">
+                            {prod.subCategoryLabel}
                           </span>
-                        </div>
+                        )}
                       </div>
                     </div>
 

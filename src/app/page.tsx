@@ -228,7 +228,7 @@ export default function HomePage() {
             </h2>
           </div>
           <p className="text-xs text-slate-500 max-w-xs">
-            Des produits plébiscités par des milliers d&apos;avis vérifiés, avec livraison rapide et garantie de retour.
+            Des équipements sélectionnés pour leur ergonomie et leur durabilité, disponibles sur Amazon.fr.
           </p>
         </div>
 

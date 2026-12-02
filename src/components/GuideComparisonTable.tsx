@@ -79,16 +79,11 @@ export default function GuideComparisonTable({ products, guideTitle }: GuideComp
                 >
                   {badge.label}
                 </span>
-                <div className="inline-flex items-center gap-1 font-bold text-xs text-[#241b16]">
-                  <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
-                  <span>{p.rating || 4.7}</span>
-                  <span className="text-[10px] text-[#8c786c]">/5</span>
-                  {p.reviewCount && (
-                    <span className="text-[10px] text-[#8c786c]">
-                      ({p.reviewCount})
-                    </span>
-                  )}
-                </div>
+                {p.subCategoryLabel && (
+                  <span className="text-[10px] font-semibold text-slate-600 bg-slate-50 px-2 py-0.5 rounded-full border border-slate-200">
+                    {p.subCategoryLabel}
+                  </span>
+                )}
               </div>
 
               {/* Ligne 2 : Vignette + Titre + Marque + Prix visible */}
@@ -159,7 +154,7 @@ export default function GuideComparisonTable({ products, guideTitle }: GuideComp
             <tr className="bg-[#fcf7f0] border-b-2 border-[#eadfd3] text-[12px] font-bold uppercase tracking-wider text-[#7a6a5d]">
               <th scope="col" className="py-3 px-4 w-[280px]">Produit & Référence</th>
               <th scope="col" className="py-3 px-4 w-[180px]">Idéal pour...</th>
-              <th scope="col" className="py-3 px-4 w-[110px] text-center">Note Avis</th>
+              <th scope="col" className="py-3 px-4 w-[120px] text-center">Point Fort</th>
               <th scope="col" className="py-3 px-4 w-[110px] text-center">Budget</th>
               <th scope="col" className="py-3 px-4 w-[150px] text-center">Offre</th>
             </tr>
@@ -218,18 +213,11 @@ export default function GuideComparisonTable({ products, guideTitle }: GuideComp
                     </span>
                   </td>
 
-                  {/* Note */}
+                  {/* Atout */}
                   <td className="py-3.5 px-4 text-center">
-                    <div className="inline-flex items-center gap-1 font-bold text-[#241b16]">
-                      <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
-                      <span>{p.rating || 4.7}</span>
-                      <span className="text-[10px] text-[#8c786c]">/5</span>
-                    </div>
-                    {p.reviewCount && (
-                      <span className="block text-[10px] text-[#8c786c]">
-                        ({p.reviewCount} avis)
-                      </span>
-                    )}
+                    <span className="inline-block px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 font-semibold text-[11px]">
+                      {p.badge || "Sélection 2026"}
+                    </span>
                   </td>
 
                   {/* Prix */}
