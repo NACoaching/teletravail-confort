@@ -19,22 +19,31 @@ import {
 import ErgoQuiz from "@/components/ErgoQuiz";
 import AffiliateDisclaimer from "@/components/AffiliateDisclaimer";
 import { SITE_CONFIG } from "@/config/site";
+import { guides } from "@/lib/data";
 
 export const metadata: Metadata = {
-  title: "Trouveur de Set-Up Télétravail Idéal en 4 Questions • Diagnostic IA Ergonomique 2026",
+  title: "Diagnostic Set-Up Télétravail (Quiz IA)",
   description:
-    "Mal de dos, tensions cervicales ou manque d'espace ? Répondez à 4 questions pour configurer votre poste home office idéal : bureau assis-debout, chaise ergonomique, bras d'écran et accessoires anti-TMS.",
+    "Mal de dos ou nuque tendue ? Répondez à 4 questions pour configurer votre poste de télétravail idéal : bureau assis-debout, chaise et accessoires.",
   alternates: {
     canonical: `${SITE_CONFIG.domain}/trouver-mon-setup`,
   },
   openGraph: {
-    title: "Trouveur de Set-Up Ergonomique • Diagnostic IA Express Personnalisé 2026",
+    title: "Diagnostic Set-Up Télétravail (Quiz IA) | Télétravail Confort",
     description:
-      "Trouvez les équipements home office adaptés à votre morphologie et votre espace de travail en moins de 2 minutes avec notre assistant interactif.",
+      "Mal de dos ou nuque tendue ? Répondez à 4 questions pour configurer votre poste de télétravail idéal : bureau assis-debout, chaise et accessoires.",
     url: `${SITE_CONFIG.domain}/trouver-mon-setup`,
     siteName: SITE_CONFIG.name,
     locale: "fr_FR",
+    images: [{ url: "/og-default.jpg", width: 1200, height: 630, alt: SITE_CONFIG.name }],
     type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Diagnostic Set-Up Télétravail (Quiz IA)",
+    description:
+      "Mal de dos ou nuque tendue ? Répondez à 4 questions pour configurer votre poste de télétravail idéal : bureau assis-debout, chaise et accessoires.",
+    images: ["/og-default.jpg"],
   },
 };
 
@@ -54,45 +63,6 @@ export default function TrouverSetupPage() {
           "price": "0",
           "priceCurrency": "EUR",
         },
-        "aggregateRating": {
-          "@type": "AggregateRating",
-          "ratingValue": "4.9",
-          "reviewCount": "920",
-          "bestRating": "5",
-          "worstRating": "1",
-        },
-      },
-      {
-        "@type": "HowTo",
-        "name": "Comment configurer son poste de télétravail ergonomique en 4 étapes",
-        "description": "Protocole d'analyse posturale pour choisir son matériel de bureau adapté et soulager les douleurs de sédentarité.",
-        "totalTime": "PT2M",
-        "step": [
-          {
-            "@type": "HowToStep",
-            "position": 1,
-            "name": "Identifier votre gêne physique prioritaire",
-            "text": "Précisez votre zone d'inconfort principale : Mal de dos & lombaires, Fatigue & sédentarité prolongée, Nuque & cervicales contractées, ou Poignets & canal carpien.",
-          },
-          {
-            "@type": "HowToStep",
-            "position": 2,
-            "name": "Sélectionner la pièce maîtresse à renouveler",
-            "text": "Choisissez l'équipement à privilégier : Bureau assis-debout électrique, Siège ergonomique en maille respirante, Bras articulé pour écran ou Périphériques ergonomiques.",
-          },
-          {
-            "@type": "HowToStep",
-            "position": 3,
-            "name": "Indiquer la configuration de votre espace de travail",
-            "text": "Définissez votre surface disponible : Petit coin salon ou appartement (-110cm), Bureau dédié standard, ou Setup double écran multitâche.",
-          },
-          {
-            "@type": "HowToStep",
-            "position": 4,
-            "name": "Définir votre budget d'équipement",
-            "text": "Filtrez les solutions : Essentiel accessible (-150€), Confort durable (150-350€) ou Ergonomie premium prosumer (350€+).",
-          },
-        ],
       },
       {
         "@type": "BreadcrumbList",
@@ -180,7 +150,7 @@ export default function TrouverSetupPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      <main className="min-h-screen bg-slate-50 text-slate-900 py-8 sm:py-12 px-4 sm:px-6 lg:px-8">
+      <div className="min-h-screen bg-slate-50 text-slate-900 py-8 sm:py-12 px-4 sm:px-6 lg:px-8">
         <div className="max-w-5xl mx-auto space-y-12">
           {/* Breadcrumb */}
           <nav aria-label="Fil d'ariane" className="text-xs text-slate-500">
@@ -332,7 +302,7 @@ export default function TrouverSetupPage() {
                 href="/guides"
                 className="inline-flex items-center gap-1.5 text-xs font-bold text-blue-600 hover:underline"
               >
-                <span>Voir nos 9 guides &amp; comparatifs</span>
+                <span>Voir nos {guides.length} guides &amp; comparatifs</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
@@ -468,7 +438,7 @@ export default function TrouverSetupPage() {
           {/* Affiliate Disclaimer */}
           <AffiliateDisclaimer />
         </div>
-      </main>
+      </div>
     </>
   );
 }

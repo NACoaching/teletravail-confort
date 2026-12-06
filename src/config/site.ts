@@ -6,9 +6,9 @@ export const SITE_CONFIG = {
   // Identité de la marque (100% éditorial, expert & ergonomie)
   name: "Télétravail Confort",
   domain: "https://teletravail-confort.com",
-  tagline: "Le Guide du Set-Up Ergonomique & Home Office 2026",
+  tagline: "Guide Ergonomie & Home Office 2026",
   shortDescription:
-    "Guides d'achat complets, comparatifs clairs et sélections d'équipements pour aménager votre espace de télétravail : bureaux assis-debout, chaises ergonomiques, bras d'écrans, éclairages screenbars et accessoires de posture.",
+    "Guides d'achat et comparatifs indépendants pour aménager votre bureau de télétravail : bureaux assis-debout, chaises ergonomiques, bras d'écrans et anti-TMS.",
 
   // Identité éditoriale & E-E-A-T
   author: "Maxime Girard",

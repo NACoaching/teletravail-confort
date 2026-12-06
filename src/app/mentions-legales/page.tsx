@@ -5,8 +5,25 @@ import ContactForm from "@/components/ContactForm";
 import { SITE_CONFIG } from "@/config/site";
 
 export const metadata = {
-  title: `Mentions Légales & Contact | ${SITE_CONFIG.name}`,
-  description: `Informations légales, contact de l'éditeur et transparence sur le programme d'affiliation de ${SITE_CONFIG.name}.`,
+  title: "Mentions Légales, RGPD & Contact",
+  description: `Mentions légales, politique de confidentialité RGPD, cookies, contact et transparence sur l'affiliation de ${SITE_CONFIG.name}.`,
+  alternates: {
+    canonical: `${SITE_CONFIG.domain}/mentions-legales`,
+  },
+  openGraph: {
+    title: `Mentions Légales, RGPD & Contact | ${SITE_CONFIG.name}`,
+    description: `Mentions légales, politique de confidentialité RGPD, cookies, contact et transparence sur l'affiliation de ${SITE_CONFIG.name}.`,
+    url: `${SITE_CONFIG.domain}/mentions-legales`,
+    siteName: SITE_CONFIG.name,
+    images: [{ url: "/og-default.jpg", width: 1200, height: 630, alt: SITE_CONFIG.name }],
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `Mentions Légales, RGPD & Contact | ${SITE_CONFIG.name}`,
+    description: `Mentions légales, politique de confidentialité RGPD, cookies, contact et transparence sur l'affiliation de ${SITE_CONFIG.name}.`,
+    images: ["/og-default.jpg"],
+  },
 };
 
 export default function MentionsLegalesPage() {
@@ -61,6 +78,22 @@ export default function MentionsLegalesPage() {
           <h2 className="titre text-lg font-bold text-[#3d2f2a] mb-2">4. Propriété intellectuelle</h2>
           <p>
             Les textes, guides, synthèses et analyses publiés sur <strong>{SITE_CONFIG.name}</strong> ({SITE_CONFIG.domain.replace("https://", "")}) sont protégés par le droit d&apos;auteur. Toute reproduction totale ou partielle sans autorisation préalable est interdite.
+          </p>
+        </section>
+
+        <section id="confidentialite-rgpd" className="pt-4 border-t border-[#efe4da] space-y-2">
+          <h2 className="titre text-lg font-bold text-[#3d2f2a] mb-2">5. Données personnelles, RGPD &amp; Cookies</h2>
+          <p>
+            Conformément au Règlement Général sur la Protection des Données (RGPD — UE 2016/679) et à la loi Informatique et Libertés, <strong>{SITE_CONFIG.name}</strong> limite la collecte de données personnelles au strict nécessaire. Aucune création de compte n&apos;est requise pour consulter le site ou utiliser notre diagnostic ergonomique.
+          </p>
+          <p>
+            Les informations éventuellement transmises via le formulaire de contact sont utilisées uniquement pour répondre à votre demande et ne sont jamais vendues ni cédées à des tiers. Vous disposez d&apos;un droit d&apos;accès, de rectification, de portabilité et d&apos;effacement de vos données en écrivant à{" "}
+            <a href={`mailto:${SITE_CONFIG.contactEmail}`} className="font-semibold text-blue-600 underline">
+              {SITE_CONFIG.contactEmail}
+            </a>.
+          </p>
+          <p>
+            Des cookies techniques et de mesure d&apos;audience anonymisée peuvent être utilisés afin d&apos;améliorer les performances du site. Les liens vers Amazon.fr peuvent déposer un cookie partenaire tiers soumis à la politique de confidentialité d&apos;Amazon EU lors de votre redirection. Vous pouvez à tout moment configurer ou désactiver les cookies depuis les paramètres de votre navigateur.
           </p>
         </section>
       </div>

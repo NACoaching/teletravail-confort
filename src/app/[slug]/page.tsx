@@ -36,15 +36,30 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const product = getProductBySlug(slug);
   if (!product) return {};
 
-  const cleanDesc = `${product.title} (${product.brand}) : découvrez notre test complet, points forts, caractéristiques et budget indicatif (${product.priceIndication}).`;
+  const shortName = product.title.split(" : ")[0].trim();
+  const baseTitle = `${shortName} : Avis & Test 2026`;
+  const pageTitle =
+    baseTitle.length <= 43
+      ? baseTitle
+      : { absolute: `${shortName.slice(0, 48).trim()} : Avis & Test` };
+
+  const rawDesc = `${shortName} (${product.brand}) : test ergonomie, points forts, limites et budget indicatif (${product.priceIndication}).`;
+  const cleanDesc =
+    rawDesc.length > 158
+      ? rawDesc.slice(0, 155).replace(/\s+\S*$/, "") + "…"
+      : rawDesc;
+
+  const ogImageUrl = product.imageUrl.startsWith("http")
+    ? product.imageUrl
+    : `${SITE_CONFIG.domain}${product.imageUrl}`;
 
   return {
-    title: `${product.title} : Avis, Test & Prix 2026 | ${SITE_CONFIG.name}`,
+    title: pageTitle,
     description: cleanDesc,
     keywords: [
-      `${product.title} avis`,
-      `${product.title} test`,
-      `${product.title} prix`,
+      `${shortName} avis`,
+      `${shortName} test`,
+      `${shortName} prix`,
       `${product.brand}`,
       product.categorySlug,
       "matériel télétravail bureau ergonomie 2026",
@@ -53,15 +68,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       canonical: `${SITE_CONFIG.domain}/${product.slug}`,
     },
     openGraph: {
-      title: `${product.title} : Avis & Test Ergonomie | ${SITE_CONFIG.name}`,
+      title: `${shortName} : Avis & Test Ergonomie`,
       description: cleanDesc,
       url: `${SITE_CONFIG.domain}/${product.slug}`,
       siteName: SITE_CONFIG.name,
       images: [
         {
-          url: product.imageUrl.startsWith("http")
-            ? product.imageUrl
-            : `${SITE_CONFIG.domain}${product.imageUrl}`,
+          url: ogImageUrl,
           alt: product.title,
         },
       ],
@@ -69,8 +82,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     },
     twitter: {
       card: "summary_large_image",
-      title: `${product.title} - ${SITE_CONFIG.name}`,
+      title: `${shortName} : Avis & Test Ergonomie`,
       description: cleanDesc,
+      images: [ogImageUrl],
     },
     robots: {
       index: true,
@@ -277,7 +291,7 @@ export default async function ProductDetailPage({ params }: Props) {
         <div className="bg-[#e4efe6] border border-[#cfe2d3] rounded-[2rem] p-6">
           <div className="flex items-center gap-2 font-bold text-[#4a7560] text-base mb-4 titre">
             <CheckCircle2 className="w-5 h-5 text-[#4a7560]" />
-            <h3>Ce que l&apos;on apprécie (Points Forts)</h3>
+            <h2>Ce que l&apos;on apprécie (Points Forts)</h2>
           </div>
           <ul className="space-y-2.5 text-xs sm:text-sm text-[#3d2f2a]">
             {product.pros.map((pro, i) => (
@@ -293,7 +307,7 @@ export default async function ProductDetailPage({ params }: Props) {
         <div className="bg-[#fdecea] border border-[#fbd4d0] rounded-[2rem] p-6">
           <div className="flex items-center gap-2 font-bold text-[#b42318] text-base mb-4 titre">
             <X className="w-5 h-5 text-[#b42318]" />
-            <h3>À prendre en compte (Limites)</h3>
+            <h2>À prendre en compte (Limites)</h2>
           </div>
           <ul className="space-y-2.5 text-xs sm:text-sm text-[#3d2f2a]">
             {product.cons.map((con, i) => (
@@ -306,27 +320,29 @@ export default async function ProductDetailPage({ params }: Props) {
         </div>
       </div>
 
-      {/* E-E-A-T Scorecard (Protocole d'Évaluation d'Atelier) */}
+      {/* E-E-A-T Scorecard (Synthèse Ergonomique) */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 p-5 rounded-3xl bg-[#faf5ed] border-2 border-[#eadfd3]">
         <div className="text-center p-3 rounded-2xl bg-white border border-[#eadfd3]">
-          <div className="text-[10px] font-bold uppercase text-[#8c786c]">Prise en Main</div>
-          <div className="titre text-lg font-bold text-blue-600">9.6 / 10</div>
-          <div className="text-[10px] text-[#5a493e]">Ergonomie réelle</div>
+          <div className="text-[10px] font-bold uppercase text-[#8c786c]">Note Globale</div>
+          <div className="titre text-lg font-bold text-blue-600">
+            {Number(product.rating || 4.4).toFixed(1)} / 5
+          </div>
+          <div className="text-[10px] text-[#5a493e]">Évaluation ergonomie</div>
         </div>
         <div className="text-center p-3 rounded-2xl bg-white border border-[#eadfd3]">
-          <div className="text-[10px] font-bold uppercase text-[#8c786c]">Matériaux</div>
-          <div className="titre text-lg font-bold text-blue-600">9.4 / 10</div>
-          <div className="text-[10px] text-[#5a493e]">Solidité & tenue</div>
+          <div className="text-[10px] font-bold uppercase text-[#8c786c]">Marque</div>
+          <div className="titre text-lg font-bold text-blue-600 truncate">{product.brand}</div>
+          <div className="text-[10px] text-[#5a493e]">Référence sélectionnée</div>
         </div>
         <div className="text-center p-3 rounded-2xl bg-white border border-[#eadfd3]">
-          <div className="text-[10px] font-bold uppercase text-[#8c786c]">Utilité / Prix</div>
-          <div className="titre text-lg font-bold text-blue-600">9.8 / 10</div>
-          <div className="text-[10px] text-[#5a493e]">Rentabilité usage</div>
+          <div className="text-[10px] font-bold uppercase text-[#8c786c]">Gamme de Prix</div>
+          <div className="titre text-lg font-bold text-blue-600">{product.priceRange}</div>
+          <div className="text-[10px] text-[#5a493e]">{product.priceIndication}</div>
         </div>
         <div className="text-center p-3 rounded-2xl bg-white border border-[#eadfd3]">
           <div className="text-[10px] font-bold uppercase text-[#8c786c]">Indépendance</div>
           <div className="titre text-lg font-bold text-emerald-700">100%</div>
-          <div className="text-[10px] text-[#5a493e]">Banc d&apos;essai libre</div>
+          <div className="text-[10px] text-[#5a493e]">Sélection éditoriale libre</div>
         </div>
       </div>
 
@@ -374,7 +390,7 @@ export default async function ProductDetailPage({ params }: Props) {
           </p>
         </div>
 
-        {/* The Atelier Verdict */}
+        {/* Verdict Rédaction */}
         <div className="pt-4 border-t border-[#efe4da]">
           <h3 className="titre text-xl font-bold text-[#3d2f2a] mb-2">
             L&apos;avis récapitulatif
@@ -402,9 +418,9 @@ export default async function ProductDetailPage({ params }: Props) {
               <Sparkles className="w-3.5 h-3.5 text-amber-600" />
               <span>Guide Comparatif Recommandé</span>
             </div>
-            <h4 className="titre font-bold text-base sm:text-lg text-[#241b16]">
+            <p className="titre font-bold text-base sm:text-lg text-[#241b16]">
               {relatedGuides[0].title}
-            </h4>
+            </p>
             <p className="text-xs text-[#5a493e] line-clamp-1">
               Retrouvez ce produit comparé face à ses alternatives dans notre guide d&apos;achat complet.
             </p>

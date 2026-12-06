@@ -64,18 +64,18 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/guides/chaise-ergonomique-ou-fauteuil-gaming-comparatif-mal-de-dos" className="hover:text-blue-400 transition">
-                  Chaise Ergonomique vs Gaming
+                <Link href="/guides/tapis-de-marche-sous-bureau-assis-debout-avis-comparatif" className="hover:text-blue-400 transition">
+                  Tapis de Marche sous Bureau
                 </Link>
               </li>
               <li>
-                <Link href="/guides/guide-bras-articule-support-ecran-pc-double-moniteur" className="hover:text-blue-400 transition">
-                  Bras Articulé & Double Écran
+                <Link href="/guides/clavier-souris-ergonomiques-anti-tms-canal-carpien" className="hover:text-blue-400 transition">
+                  Clavier &amp; Souris Anti-TMS
                 </Link>
               </li>
               <li>
-                <Link href="/guides/accessoires-indispensables-ergonomie-teletravail-screenbar-souris-verticale" className="hover:text-blue-400 transition">
-                  Accessoires Ergonomie & Screenbar
+                <Link href="/guides/soulager-mal-de-dos-teletravail-sans-changer-chaise-coussins-repose-pieds" className="hover:text-blue-400 transition">
+                  Soulager le Mal de Dos au Bureau
                 </Link>
               </li>
               <li>

@@ -256,9 +256,9 @@ export default function ErgoQuiz() {
           <Sparkles className="w-3.5 h-3.5 text-blue-600 animate-spin" style={{ animationDuration: "3s" }} />
           Diagnostic Ergonomie • Gratuit & Sans Inscription
         </span>
-        <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-slate-900 tracking-tight">
+        <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black text-slate-900 tracking-tight">
           Configurez votre Set-Up Idéal <span className="text-blue-600">en 4 Questions</span>
-        </h2>
+        </h1>
         <p className="mt-2 text-sm sm:text-base text-slate-600">
           Soulagez le dos, la nuque et les poignets : notre algorithme identifie les équipements ergonomiques indispensables adaptés à votre espace et à votre budget.
         </p>
@@ -286,9 +286,9 @@ export default function ErgoQuiz() {
       {/* Étape 1 : Priorité & Gêne physique */}
       {step === 1 && (
         <div className="max-w-3xl mx-auto">
-          <h3 className="text-center font-bold text-lg text-slate-900 mb-4">
+          <h2 className="text-center font-bold text-lg text-slate-900 mb-4">
             1. Quelle est votre principale gêne ou priorité corporelle ?
-          </h3>
+          </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
             {priorities.map((item) => (
               <button
@@ -313,9 +313,9 @@ export default function ErgoQuiz() {
       {/* Étape 2 : Équipement ciblé */}
       {step === 2 && (
         <div className="max-w-3xl mx-auto">
-          <h3 className="text-center font-bold text-lg text-slate-900 mb-4">
+          <h2 className="text-center font-bold text-lg text-slate-900 mb-4">
             2. Quel équipement prioritaire souhaitez-vous ajouter à votre bureau ?
-          </h3>
+          </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
             {gearTypes.map((item) => (
               <button

@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 @theme {
-  --font-titre: var(--font-sans), system-ui, sans-serif;
+  --font-titre: var(--font-serif), Georgia, serif;
   --font-sans: var(--font-sans), system-ui, sans-serif;
 
   --color-fond: #f8fafc;
@@ -52,7 +52,7 @@
 }
 
 .titre {
-  font-family: "DM Serif Display", Georgia, serif;
+  font-family: var(--font-serif), Georgia, serif;
 }
 
 .craft-dot-pattern {
@@ -104,7 +104,7 @@
 }
 
 .guide-article-content h2 {
-  font-family: var(--font-titre), "DM Serif Display", Georgia, serif;
+  font-family: var(--font-serif), Georgia, serif;
   font-size: 1.65rem;
   font-weight: 700;
   line-height: 1.35;

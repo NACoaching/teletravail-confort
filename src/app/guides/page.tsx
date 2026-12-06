@@ -18,11 +18,27 @@ import CraftDoodles from "@/components/CraftDoodles";
 import { SITE_CONFIG } from "@/config/site";
 
 export const metadata: Metadata = {
-  title: `Guides d'Achat & Comparatifs Ergonomie 2026 | ${SITE_CONFIG.name}`,
+  title: "Guides d'Achat & Comparatifs 2026",
   description:
-    "Comparatifs d'experts et guides d'aménagement pour télétravailler dans un confort absolu : bureaux assis-debout, chaises ergonomiques, bras d'écrans et accessoires posturaux.",
+    "Comparatifs indépendants et guides d'achat télétravail : bureaux assis-debout, chaises ergonomiques, bras d'écrans et accessoires anti-TMS.",
   alternates: {
     canonical: `${SITE_CONFIG.domain}/guides`,
+  },
+  openGraph: {
+    title: `Guides d'Achat & Comparatifs 2026 | ${SITE_CONFIG.name}`,
+    description:
+      "Comparatifs indépendants et guides d'achat télétravail : bureaux assis-debout, chaises ergonomiques, bras d'écrans et accessoires anti-TMS.",
+    url: `${SITE_CONFIG.domain}/guides`,
+    siteName: SITE_CONFIG.name,
+    images: [{ url: "/og-default.jpg", width: 1200, height: 630, alt: SITE_CONFIG.name }],
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `Guides d'Achat & Comparatifs 2026 | ${SITE_CONFIG.name}`,
+    description:
+      "Comparatifs indépendants et guides d'achat télétravail : bureaux assis-debout, chaises ergonomiques, bras d'écrans et accessoires anti-TMS.",
+    images: ["/og-default.jpg"],
   },
 };
 

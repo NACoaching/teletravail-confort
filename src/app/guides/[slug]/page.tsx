@@ -39,9 +39,25 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const guide = getGuideBySlug(slug);
   if (!guide) return {};
 
+  const rawTitle = (guide.seoTitle || guide.title).replace(/\s*\|\s*Télétravail Confort/gi, "").trim();
+  const pageTitle =
+    rawTitle.length <= 43
+      ? rawTitle
+      : { absolute: rawTitle.slice(0, 65).trim() };
+
+  const rawDesc = (guide.seoDescription || guide.excerpt).trim();
+  const cleanDesc =
+    rawDesc.length > 158
+      ? rawDesc.slice(0, 155).replace(/\s+\S*$/, "") + "…"
+      : rawDesc;
+
+  const ogImageUrl = guide.featuredImageUrl.startsWith("http")
+    ? guide.featuredImageUrl
+    : `${SITE_CONFIG.domain}${guide.featuredImageUrl}`;
+
   return {
-    title: guide.seoTitle || `${guide.title} | ${SITE_CONFIG.name}`,
-    description: guide.seoDescription || guide.excerpt,
+    title: pageTitle,
+    description: cleanDesc,
     keywords: [
       guide.title,
       guide.categorySlug,
@@ -52,13 +68,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       canonical: `${SITE_CONFIG.domain}/guides/${guide.slug}`,
     },
     openGraph: {
-      title: guide.seoTitle || guide.title,
-      description: guide.seoDescription || guide.excerpt,
+      title: rawTitle,
+      description: cleanDesc,
       url: `${SITE_CONFIG.domain}/guides/${guide.slug}`,
       siteName: SITE_CONFIG.name,
       images: [
         {
-          url: guide.featuredImageUrl,
+          url: ogImageUrl,
           width: 1200,
           height: 630,
           alt: guide.title,
@@ -66,6 +82,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       ],
       type: "article",
       publishedTime: guide.publishedAt,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: rawTitle,
+      description: cleanDesc,
+      images: [ogImageUrl],
     },
   };
 }
@@ -109,15 +131,19 @@ export default async function GuideDetailPage({ params }: Props) {
     }
   };
 
+  const articleImageUrl = guide.featuredImageUrl.startsWith("http")
+    ? guide.featuredImageUrl
+    : `${SITE_CONFIG.domain}${guide.featuredImageUrl}`;
+
   // JSON-LD Structured Data (Article)
   const jsonLdArticle = {
     "@context": "https://schema.org",
     "@type": "Article",
     headline: guide.seoTitle || guide.title,
     description: guide.seoDescription || guide.excerpt,
-    image: [guide.featuredImageUrl],
+    image: [articleImageUrl],
     datePublished: guide.publishedAt,
-    dateModified: guide.publishedAt,
+    dateModified: guide.updatedAt || guide.publishedAt,
     author: {
       "@type": "Person",
       name: SITE_CONFIG.author,

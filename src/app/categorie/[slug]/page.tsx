@@ -34,18 +34,42 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const category = getCategoryBySlug(slug);
   if (!category) return {};
 
+  const metaDesc =
+    category.description.length > 158
+      ? category.description.slice(0, 155).replace(/\s+\S*$/, "") + "…"
+      : category.description;
+
+  const heroImg = category.heroImage || "/og-default.jpg";
+  const ogImageUrl = heroImg.startsWith("http")
+    ? heroImg
+    : `${SITE_CONFIG.domain}${heroImg}`;
+
   return {
-    title: `${category.name} : Matériel, Guides & Comparatifs 2026 | ${SITE_CONFIG.name}`,
-    description: category.description,
+    title: `${category.name} : Guide 2026`,
+    description: metaDesc,
     alternates: {
       canonical: `${SITE_CONFIG.domain}/categorie/${category.slug}`,
     },
     openGraph: {
-      title: `${category.name} - Équipement Ergonomique & Comparatifs | ${SITE_CONFIG.name}`,
-      description: category.description,
+      title: `${category.name} : Guide & Comparatif 2026`,
+      description: metaDesc,
       url: `${SITE_CONFIG.domain}/categorie/${category.slug}`,
       siteName: SITE_CONFIG.name,
+      images: [
+        {
+          url: ogImageUrl,
+          width: 1200,
+          height: 630,
+          alt: category.name,
+        },
+      ],
       type: "website",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${category.name} : Guide & Comparatif 2026`,
+      description: metaDesc,
+      images: [ogImageUrl],
     },
   };
 }
@@ -106,7 +130,7 @@ export default async function CategoryPage({ params }: Props) {
   };
 
   const accents = getCategoryAccent(category.slug);
-  const heroImageSrc = category.heroImage || "/hero-bg.jpg";
+  const heroImageSrc = category.heroImage || "/hero-bg.webp";
   const faqs = (categoryFaqsData as Record<string, any>)[category.slug] || [];
 
   const jsonLd = {

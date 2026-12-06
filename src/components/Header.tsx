@@ -162,8 +162,8 @@ export default function Header() {
       shortName: "Bras Écrans",
       icon: Layers,
       featuredGuide: {
-        slug: "guide-bras-articule-support-ecran-pc-double-moniteur",
-        title: "Bras articulé & support double écran PC",
+        slug: "cable-management-bureau-assis-debout-guide-organisation-cables",
+        title: "Cable management & organisation du bureau",
       },
       subCategories: [
         { id: "bras-verin-gaz", label: "Bras Vérin à Gaz", desc: "Ajustement d'un seul doigt 360°" },
@@ -195,7 +195,7 @@ export default function Header() {
   const quickTrends = [
     { label: "Diagnostic IA", href: "/trouver-mon-setup", icon: Sparkles, badge: "Quiz IA" },
     { label: "Bureaux Assis-Debout", href: "/categorie/bureaux-assis-debout", icon: Monitor, badge: "Rayon" },
-    { label: "Fauteuils Ergonomiques", href: "/categorie/fauteuils-ergonomiques", icon: Armchair, badge: "Rayon" },
+    { label: "Chaises Ergonomiques", href: "/categorie/chaises-ergonomiques", icon: Armchair, badge: "Rayon" },
     { label: "Supports Écrans", href: "/categorie/supports-bras-ecrans", icon: Layers, badge: "Rayon" },
     { label: "Accessoires & Confort", href: "/categorie/accessoires-ergonomie", icon: Sparkles, badge: "Rayon" },
     { label: "Tapis de Marche", href: "/guides/tapis-de-marche-sous-bureau-assis-debout-avis-comparatif", icon: Footprints, badge: "Guide" },

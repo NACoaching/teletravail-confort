@@ -45,9 +45,9 @@ export default function StickyProductBar({ product }: StickyProductBarProps) {
             />
           </div>
           <div className="min-w-0">
-            <h4 className="titre font-bold text-xs text-[#241b16] truncate">
+            <p className="titre font-bold text-xs text-[#241b16] truncate">
               {product.title}
-            </h4>
+            </p>
             <div className="text-[11px] font-semibold text-[#e05238]">
               {product.priceIndication}
             </div>

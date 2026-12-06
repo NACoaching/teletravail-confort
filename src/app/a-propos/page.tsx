@@ -19,11 +19,27 @@ import { SITE_CONFIG } from "@/config/site";
 import { categories } from "@/lib/data";
 
 export const metadata: Metadata = {
-  title: `À Propos & Méthodologie Ergonomique | ${SITE_CONFIG.name}`,
+  title: "À Propos & Méthodologie de Test",
   description:
-    `Découvrez la mission de ${SITE_CONFIG.name}, notre protocole de test de matériel et nos 4 critères stricts pour aménager un espace de télétravail sain et confortable.`,
+    `Découvrez la mission de ${SITE_CONFIG.name}, notre protocole de test indépendant et nos 4 critères pour un espace de télétravail sain.`,
   alternates: {
     canonical: `${SITE_CONFIG.domain}/a-propos`,
+  },
+  openGraph: {
+    title: `À Propos & Méthodologie de Test | ${SITE_CONFIG.name}`,
+    description:
+      `Découvrez la mission de ${SITE_CONFIG.name}, notre protocole de test indépendant et nos 4 critères pour un espace de télétravail sain.`,
+    url: `${SITE_CONFIG.domain}/a-propos`,
+    siteName: SITE_CONFIG.name,
+    images: [{ url: "/og-default.jpg", width: 1200, height: 630, alt: SITE_CONFIG.name }],
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `À Propos & Méthodologie de Test | ${SITE_CONFIG.name}`,
+    description:
+      `Découvrez la mission de ${SITE_CONFIG.name}, notre protocole de test indépendant et nos 4 critères pour un espace de télétravail sain.`,
+    images: ["/og-default.jpg"],
   },
 };
 

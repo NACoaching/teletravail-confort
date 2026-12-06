@@ -1,8 +1,12 @@
-# Redirections 301 des anciens guides vers les nouveaux
+# Redirections 301 des anciens guides & rayons vers les pages actives
 /guides/bureau-assis-debout-lequel-choisir-comparatif-guide-achat /guides/meilleur-bureau-assis-debout-electrique-comparatif-avis 301
-/guides/meilleure-chaise-ergonomique-teletravail-mal-de-dos /guides/chaise-ergonomique-ou-fauteuil-gaming-comparatif-mal-de-dos 301
-/guides/amenager-coin-teletravail-petit-espace-appartement /guides/guide-bras-articule-support-ecran-pc-double-moniteur 301
+/guides/meilleure-chaise-ergonomique-teletravail-mal-de-dos /guides/soulager-mal-de-dos-teletravail-sans-changer-chaise-coussins-repose-pieds 301
+/guides/chaise-ergonomique-ou-fauteuil-gaming-comparatif-mal-de-dos /guides/soulager-mal-de-dos-teletravail-sans-changer-chaise-coussins-repose-pieds 301
+/guides/amenager-coin-teletravail-petit-espace-appartement /guides/cable-management-bureau-assis-debout-guide-organisation-cables 301
+/guides/guide-bras-articule-support-ecran-pc-double-moniteur /categorie/supports-bras-ecrans 301
+/guides/accessoires-indispensables-ergonomie-teletravail-screenbar-souris-verticale /categorie/accessoires-ergonomie 301
+/categorie/fauteuils-ergonomiques /categorie/chaises-ergonomiques 301
 
-# Redirection générique
-/articles/* /guides 302
+# Redirections génériques permanentes (301)
+/articles/* /guides 301
 /produit/* /:splat 301

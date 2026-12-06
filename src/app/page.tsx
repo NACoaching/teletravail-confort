@@ -19,8 +19,43 @@ import { products, guides, categories } from "@/lib/data";
 import ProductCard from "@/components/ProductCard";
 import AffiliateDisclaimer from "@/components/AffiliateDisclaimer";
 import CraftDoodles from "@/components/CraftDoodles";
+import { SITE_CONFIG } from "@/config/site";
 
 export default function HomePage() {
+  const jsonLdHome = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": `${SITE_CONFIG.domain}/#website`,
+        url: SITE_CONFIG.domain,
+        name: SITE_CONFIG.name,
+        description: SITE_CONFIG.shortDescription,
+        inLanguage: "fr-FR",
+        publisher: {
+          "@id": `${SITE_CONFIG.domain}/#organization`,
+        },
+      },
+      {
+        "@type": "Organization",
+        "@id": `${SITE_CONFIG.domain}/#organization`,
+        name: SITE_CONFIG.name,
+        url: SITE_CONFIG.domain,
+        logo: {
+          "@type": "ImageObject",
+          url: `${SITE_CONFIG.domain}/icon-512.png`,
+          width: 512,
+          height: 512,
+        },
+        contactPoint: {
+          "@type": "ContactPoint",
+          email: SITE_CONFIG.contactEmail,
+          contactType: "customer service",
+          availableLanguage: "French",
+        },
+      },
+    ],
+  };
   const getCategoryIcon = (iconName: string) => {
     switch (iconName) {
       case "Layers":
@@ -91,6 +126,10 @@ export default function HomePage() {
 
   return (
     <div className="relative overflow-hidden min-h-screen text-slate-900 craft-dot-pattern">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdHome) }}
+      />
       <CraftDoodles />
       {/* Hero Section: Design Sobre, Épuré & Plus Compact */}
       <section className="pt-3 pb-6 px-4 sm:px-6 relative">
@@ -138,7 +177,7 @@ export default function HomePage() {
                 className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-300 text-slate-700 font-bold text-xs sm:text-sm transition-all shadow-2xs"
               >
                 <BookOpen className="w-4 h-4 text-blue-600" />
-                <span>Guides &amp; Tests (9)</span>
+                <span>Guides &amp; Tests ({guides.length})</span>
               </Link>
             </div>
 
