@@ -27,8 +27,21 @@ export const metadata = {
 };
 
 export default function MentionsLegalesPage() {
+  const jsonLdBreadcrumb = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Accueil", item: SITE_CONFIG.domain },
+      { "@type": "ListItem", position: 2, name: "Mentions Légales & RGPD", item: `${SITE_CONFIG.domain}/mentions-legales` },
+    ],
+  };
+
   return (
     <div className="max-w-3xl mx-auto px-4 sm:px-6 py-10 space-y-8">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdBreadcrumb) }}
+      />
       <Link href="/" className="inline-flex items-center gap-1.5 text-xs text-[#75645b] hover:text-[#e05d44]">
         <ArrowLeft className="w-3.5 h-3.5" />
         <span>Retour à l&apos;accueil</span>

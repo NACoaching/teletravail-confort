@@ -43,6 +43,27 @@ export const metadata: Metadata = {
 };
 
 export default function GuidesPage() {
+  const jsonLdGuides = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        name: "Guides d'Achat & Comparatifs Ergonomie & Home Office 2026",
+        description:
+          "Comparatifs indépendants et guides d'achat télétravail : bureaux assis-debout, chaises ergonomiques, bras d'écrans et accessoires anti-TMS.",
+        url: `${SITE_CONFIG.domain}/guides`,
+        inLanguage: "fr-FR",
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Accueil", item: SITE_CONFIG.domain },
+          { "@type": "ListItem", position: 2, name: "Guides & Comparatifs", item: `${SITE_CONFIG.domain}/guides` },
+        ],
+      },
+    ],
+  };
+
   const getCategoryTheme = (slug: string) => {
     switch (slug) {
       case "bureaux-assis-debout":
@@ -79,6 +100,10 @@ export default function GuidesPage() {
 
   return (
     <div className="relative min-h-screen craft-dot-pattern overflow-x-hidden pb-16">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdGuides) }}
+      />
       <CraftDoodles />
       <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-6 space-y-10 relative z-10">
         {/* Hero Banner: Design Moderne & Ergonomique */}

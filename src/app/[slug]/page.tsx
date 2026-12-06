@@ -36,7 +36,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const product = getProductBySlug(slug);
   if (!product) return {};
 
-  const shortName = product.title.split(" : ")[0].trim();
+  const prefix = product.title.split(" : ")[0].trim();
+  const shortName =
+    prefix.split(/\s+/).length >= 2
+      ? prefix
+      : product.title
+          .replace(/\s*:\s*/g, " ")
+          .slice(0, 44)
+          .replace(/\s+\S*$/, "")
+          .trim();
   const baseTitle = `${shortName} : Avis & Test 2026`;
   const pageTitle =
     baseTitle.length <= 43
@@ -122,7 +130,7 @@ export default async function ProductDetailPage({ params }: Props) {
   const rawSku = (product.amazonAsin || product.id || product.slug || "SKU").trim();
   const safeSku = rawSku.length > 50 ? rawSku.slice(0, 50).replace(/-+$/, "") : rawSku;
 
-  // JSON-LD Structured Data (Google Product Reviews & Merchant Listings Compliant)
+  // JSON-LD Structured Data (Google Product Reviews & Rich Results Compliant)
   const jsonLdProduct = {
     "@context": "https://schema.org",
     "@type": "Product",
@@ -137,8 +145,54 @@ export default async function ProductDetailPage({ params }: Props) {
       "@type": "Brand",
       name: product.brand,
     },
-
-
+    review: {
+      "@type": "Review",
+      author: {
+        "@type": "Person",
+        name: SITE_CONFIG.author,
+        jobTitle: SITE_CONFIG.authorRole,
+      },
+      publisher: {
+        "@type": "Organization",
+        name: SITE_CONFIG.name,
+      },
+      datePublished: product.updatedAt || "2026-11-24",
+      reviewBody: product.verdict,
+      ...(typeof product.rating === "number"
+        ? {
+            reviewRating: {
+              "@type": "Rating",
+              ratingValue: product.rating,
+              bestRating: 5,
+              worstRating: 1,
+            },
+          }
+        : {}),
+      ...(product.pros?.length
+        ? {
+            positiveNotes: {
+              "@type": "ItemList",
+              itemListElement: product.pros.map((pro, idx) => ({
+                "@type": "ListItem",
+                position: idx + 1,
+                name: pro,
+              })),
+            },
+          }
+        : {}),
+      ...(product.cons?.length
+        ? {
+            negativeNotes: {
+              "@type": "ItemList",
+              itemListElement: product.cons.map((con, idx) => ({
+                "@type": "ListItem",
+                position: idx + 1,
+                name: con,
+              })),
+            },
+          }
+        : {}),
+    },
   };
 
   const jsonLdBreadcrumb = {

@@ -1,8 +1,7 @@
 import categoriesData from "@/data/categories.json";
 import productsData from "@/data/products.json";
 import guidesData from "@/data/guides.json";
-import creationsData from "@/data/creations.json";
-import { ProductCategory, Product, Guide, CommunityCreation } from "./types";
+import { ProductCategory, Product, Guide } from "./types";
 
 export function replaceDatePlaceholders(str?: string): string {
   if (!str) return "";
@@ -48,18 +47,4 @@ export function getCategoryBySlug(slug: string): ProductCategory | undefined {
   return categories.find((c) => c.slug === slug);
 }
 
-export const creations: CommunityCreation[] = (creationsData as any[]).map((c) => ({
-  ...c,
-  title: replaceDatePlaceholders(c.title),
-  description: replaceDatePlaceholders(c.description),
-  toolsUsed: replaceDatePlaceholders(c.toolsUsed),
-}));
-
-export function getFeaturedCreations(): CommunityCreation[] {
-  return creations.filter((c) => c.featured);
-}
-
-export function getCreationsByCategory(categorySlug: string): CommunityCreation[] {
-  return creations.filter((c) => c.categorySlug === categorySlug);
-}
 

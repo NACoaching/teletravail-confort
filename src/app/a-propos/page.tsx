@@ -44,6 +44,37 @@ export const metadata: Metadata = {
 };
 
 export default function AProposPage() {
+  const jsonLdAbout = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "AboutPage",
+        name: `À Propos & Méthodologie de Test | ${SITE_CONFIG.name}`,
+        description: `Découvrez la mission de ${SITE_CONFIG.name}, notre protocole de test indépendant et nos 4 critères pour un espace de télétravail sain.`,
+        url: `${SITE_CONFIG.domain}/a-propos`,
+        inLanguage: "fr-FR",
+        mainEntity: {
+          "@type": "Person",
+          name: SITE_CONFIG.author,
+          jobTitle: SITE_CONFIG.authorRole,
+          description: SITE_CONFIG.authorBio,
+          worksFor: {
+            "@type": "Organization",
+            name: SITE_CONFIG.name,
+            url: SITE_CONFIG.domain,
+          },
+        },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Accueil", item: SITE_CONFIG.domain },
+          { "@type": "ListItem", position: 2, name: "À Propos", item: `${SITE_CONFIG.domain}/a-propos` },
+        ],
+      },
+    ],
+  };
+
   const pillars = [
     {
       icon: Search,
@@ -73,6 +104,10 @@ export default function AProposPage() {
 
   return (
     <div className="min-h-screen bg-[#f8fafc] text-slate-900 pb-20 font-sans">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdAbout) }}
+      />
       {/* Top Banner Navigation */}
       <div className="max-w-4xl mx-auto px-4 sm:px-6 pt-6">
         <Link
