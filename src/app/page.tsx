@@ -14,6 +14,7 @@ import {
   Star,
   ShieldCheck,
   Zap,
+  ShoppingBag,
 } from "lucide-react";
 import { products, guides, categories } from "@/lib/data";
 import ProductCard from "@/components/ProductCard";
@@ -22,6 +23,26 @@ import CraftDoodles from "@/components/CraftDoodles";
 import { SITE_CONFIG } from "@/config/site";
 
 export default function HomePage() {
+  const bureauxProducts = products.filter((p) => p.categorySlug === "bureaux-assis-debout");
+  const chaisesProducts = products.filter((p) => p.categorySlug === "chaises-ergonomiques");
+  const supportsProducts = products.filter((p) => p.categorySlug === "supports-bras-ecrans");
+  const accessoiresProducts = products.filter((p) => p.categorySlug === "accessoires-ergonomie");
+
+  const getProductCountBySlug = (slug: string) => {
+    switch (slug) {
+      case "bureaux-assis-debout":
+        return bureauxProducts.length;
+      case "chaises-ergonomiques":
+        return chaisesProducts.length;
+      case "supports-bras-ecrans":
+        return supportsProducts.length;
+      case "accessoires-ergonomie":
+        return accessoiresProducts.length;
+      default:
+        return 0;
+    }
+  };
+
   const jsonLdHome = {
     "@context": "https://schema.org",
     "@graph": [
@@ -157,19 +178,20 @@ export default function HomePage() {
             {/* CTAs */}
             <div className="flex flex-wrap items-center justify-center gap-2.5 pt-1">
               <Link
+                href="#boutique"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs sm:text-sm shadow-md shadow-slate-900/20 transition-all hover:-translate-y-0.5 cursor-pointer"
+              >
+                <ShoppingBag className="w-4 h-4 text-blue-400" />
+                <span>Explorer la Boutique ({products.length})</span>
+                <ArrowRight className="w-4 h-4 text-blue-400" />
+              </Link>
+
+              <Link
                 href="/trouver-mon-setup"
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-bold text-xs sm:text-sm shadow-md shadow-blue-500/25 transition-all hover:-translate-y-0.5 cursor-pointer"
               >
                 <Sparkles className="w-4 h-4 text-amber-300" />
                 <span>Diagnostic IA : Trouver mon Set-Up Idéal</span>
-              </Link>
-
-              <Link
-                href="/categorie/bureaux-assis-debout"
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-300 text-slate-700 font-bold text-xs sm:text-sm transition-all shadow-2xs"
-              >
-                <Monitor className="w-4 h-4 text-blue-600" />
-                <span>Explorer les Bureaux Assis-Debout</span>
               </Link>
 
               <Link
@@ -203,15 +225,15 @@ export default function HomePage() {
       {/* Categories Grid Section */}
       <section className="py-10 px-4 sm:px-6 max-w-6xl mx-auto">
         <div className="text-center max-w-2xl mx-auto mb-8 space-y-2">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-bold uppercase tracking-wider">
-            <Layers className="w-3.5 h-3.5 text-blue-600" />
-            <span>Les 4 Piliers du Set-Up</span>
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-700 text-xs font-extrabold uppercase tracking-wider">
+            <ShoppingBag className="w-3.5 h-3.5 text-blue-600" />
+            <span>La Boutique • {products.length} équipements testés</span>
           </div>
           <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
-            Choisissez votre équipement par priorité
+            Choisissez votre rayon boutique
           </h2>
           <p className="text-xs sm:text-sm text-slate-500">
-            Du bureau motorisé au support d&apos;écran, découvrez nos comparatifs complets par catégorie.
+            Du bureau motorisé au support d&apos;écran, accédez directement à nos sélections par catégorie.
           </p>
         </div>
 
@@ -219,34 +241,38 @@ export default function HomePage() {
           {categories.map((cat) => {
             const styles = getCategoryStyles(cat.slug);
             const Icon = getCategoryIcon(cat.icon);
+            const count = getProductCountBySlug(cat.slug);
             return (
               <Link
                 key={cat.slug}
                 href={`/categorie/${cat.slug}`}
-                className={`group relative rounded-2xl p-5 border transition-all duration-300 ${styles.cardBg} ${styles.border} ${styles.hoverShadow} flex flex-col justify-between`}
+                className={`group relative rounded-2xl p-5 border-2 transition-all duration-300 ${styles.cardBg} ${styles.border} ${styles.hoverShadow} hover:-translate-y-1 flex flex-col justify-between shadow-2xs`}
               >
                 <div>
                   <div className="flex items-center justify-between mb-4">
-                    <span className="text-[10px] font-mono font-bold tracking-wider px-2 py-0.5 rounded-md bg-white border border-slate-200 text-slate-600">
+                    <span className={`text-[10px] font-extrabold tracking-wider px-2.5 py-0.5 rounded-full ${styles.pillBg}`}>
                       {styles.tag}
                     </span>
-                    <div className={`w-9 h-9 rounded-xl flex items-center justify-center ${styles.iconBg}`}>
+                    <div className={`w-9 h-9 rounded-xl flex items-center justify-center ${styles.iconBg} group-hover:scale-105 transition-transform`}>
                       {Icon}
                     </div>
                   </div>
 
-                  <h3 className="text-base font-bold text-slate-900 group-hover:text-blue-600 transition mb-1.5">
+                  <h3 className={`text-base font-bold text-slate-900 transition mb-1.5 ${styles.arrowHover}`}>
                     {cat.name}
                   </h3>
 
-                  <p className="text-xs text-slate-500 line-clamp-3 leading-relaxed mb-3">
+                  <p className="text-xs text-slate-600 line-clamp-2 leading-relaxed mb-3">
                     {cat.description}
                   </p>
                 </div>
 
-                <div className="pt-3 border-t border-slate-200/60 flex items-center justify-between text-xs font-bold text-blue-600 group-hover:translate-x-0.5 transition">
-                  <span>Voir la sélection</span>
-                  <ArrowRight className="w-4 h-4" />
+                <div className="pt-3 border-t border-slate-200/80 flex items-center justify-between gap-2 text-xs font-bold">
+                  <span className="text-[11px] font-semibold text-slate-500">{count} références</span>
+                  <span className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white border border-slate-200 text-slate-800 shadow-2xs transition ${styles.arrowHover}`}>
+                    <span>Ouvrir</span>
+                    <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+                  </span>
                 </div>
               </Link>
             );
@@ -254,29 +280,173 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Featured Products Section */}
-      <section className="py-12 px-4 sm:px-6 max-w-6xl mx-auto">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
-          <div>
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold uppercase tracking-wider mb-2">
-              <Star className="w-3.5 h-3.5 text-emerald-600 fill-emerald-600" />
-              <span>Sélection Ergonomie</span>
+      {/* Boutique Showcase Section par Rayon */}
+      <div id="boutique" className="scroll-mt-24 py-6 px-4 sm:px-6 max-w-6xl mx-auto space-y-10">
+        {/* Bandeau Boutique & Accès Rapide */}
+        <div className="rounded-3xl bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 text-white p-6 sm:p-8 border border-blue-500/30 shadow-xl space-y-5">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div>
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-500/20 text-blue-300 border border-blue-400/30 text-xs font-extrabold uppercase tracking-wider mb-2.5">
+                <ShoppingBag className="w-3.5 h-3.5 text-blue-300" />
+                <span>La Boutique Home Office • {products.length} Références</span>
+              </div>
+              <h2 className="text-2xl sm:text-3xl font-black text-white tracking-tight">
+                Nos Rayons Boutique : Les Références Fiables 2026
+              </h2>
+              <p className="text-xs sm:text-sm text-slate-300 mt-1.5 max-w-2xl">
+                Des équipements testés pour leur stabilité, leur silence et leur ergonomie. Sautez directement vers le rayon qui vous intéresse :
+              </p>
             </div>
-            <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
-              Les références les plus fiables en 2026
-            </h2>
+            <Link
+              href="/trouver-mon-setup"
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-gradient-to-r from-blue-600 to-indigo-600 hover:brightness-110 text-white text-xs font-extrabold transition shadow-md shrink-0 self-start md:self-auto"
+            >
+              <Sparkles className="w-3.5 h-3.5 text-amber-300" />
+              <span>Besoin d&apos;aide ? Quiz IA</span>
+            </Link>
           </div>
-          <p className="text-xs text-slate-500 max-w-xs">
-            Des équipements sélectionnés pour leur ergonomie et leur durabilité, disponibles sur Amazon.fr.
-          </p>
+
+          {/* Quick-jump pills */}
+          <div className="flex flex-wrap gap-2 pt-3 border-t border-white/10">
+            <a
+              href="#bureaux"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-blue-600 text-white text-xs font-bold border border-white/15 transition-colors"
+            >
+              <Monitor className="w-3.5 h-3.5 text-blue-300" />
+              <span>Bureaux ({bureauxProducts.length})</span>
+            </a>
+            <a
+              href="#chaises"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-emerald-600 text-white text-xs font-bold border border-white/15 transition-colors"
+            >
+              <Armchair className="w-3.5 h-3.5 text-emerald-300" />
+              <span>Chaises ({chaisesProducts.length})</span>
+            </a>
+            <a
+              href="#supports"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-indigo-600 text-white text-xs font-bold border border-white/15 transition-colors"
+            >
+              <Layers className="w-3.5 h-3.5 text-indigo-300" />
+              <span>Supports Écrans ({supportsProducts.length})</span>
+            </a>
+            <a
+              href="#accessoires"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-amber-600 text-white text-xs font-bold border border-white/15 transition-colors"
+            >
+              <Sparkles className="w-3.5 h-3.5 text-amber-300" />
+              <span>Accessoires ({accessoiresProducts.length})</span>
+            </a>
+          </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {products.map((p) => (
-            <ProductCard key={p.id} product={p} />
-          ))}
-        </div>
-      </section>
+        {/* Rayon 01 : Bureaux Assis-Debout */}
+        <section id="bureaux" className="scroll-mt-24 rounded-3xl bg-white p-5 sm:p-8 border-2 border-blue-200/90 shadow-sm space-y-6">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div>
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-200 text-xs font-bold mb-2">
+                <Monitor className="w-3.5 h-3.5" />
+                <span>01 / Boutique Bureaux Assis-Debout</span>
+              </div>
+              <h2 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">
+                Bureaux Motorisés, Compacts &amp; Convertisseurs
+              </h2>
+            </div>
+            <Link
+              href="/categorie/bureaux-assis-debout"
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-blue-600 hover:bg-blue-700 text-white text-xs font-extrabold transition-colors shadow-xs shrink-0 self-start sm:self-auto"
+            >
+              <span>Voir les {bureauxProducts.length} bureaux</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {bureauxProducts.slice(0, 3).map((p) => (
+              <ProductCard key={p.id} product={p} />
+            ))}
+          </div>
+        </section>
+
+        {/* Rayon 02 : Chaises Ergonomiques */}
+        <section id="chaises" className="scroll-mt-24 rounded-3xl bg-white p-5 sm:p-8 border-2 border-emerald-200/90 shadow-sm space-y-6">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div>
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-bold mb-2">
+                <Armchair className="w-3.5 h-3.5" />
+                <span>02 / Boutique Chaises Ergonomiques</span>
+              </div>
+              <h2 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">
+                Fauteuils Maille Respirante &amp; Soutien Lombaire
+              </h2>
+            </div>
+            <Link
+              href="/categorie/chaises-ergonomiques"
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold transition-colors shadow-xs shrink-0 self-start sm:self-auto"
+            >
+              <span>Voir les {chaisesProducts.length} chaises</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {chaisesProducts.slice(0, 3).map((p) => (
+              <ProductCard key={p.id} product={p} />
+            ))}
+          </div>
+        </section>
+
+        {/* Rayon 03 : Supports & Bras d'Écrans */}
+        <section id="supports" className="scroll-mt-24 rounded-3xl bg-white p-5 sm:p-8 border-2 border-indigo-200/90 shadow-sm space-y-6">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div>
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200 text-xs font-bold mb-2">
+                <Layers className="w-3.5 h-3.5" />
+                <span>03 / Boutique Supports &amp; Bras d&apos;Écrans</span>
+              </div>
+              <h2 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">
+                Bras Articulés Vérin à Gaz &amp; Stands PC Portable
+              </h2>
+            </div>
+            <Link
+              href="/categorie/supports-bras-ecrans"
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold transition-colors shadow-xs shrink-0 self-start sm:self-auto"
+            >
+              <span>Voir les {supportsProducts.length} supports</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {supportsProducts.slice(0, 3).map((p) => (
+              <ProductCard key={p.id} product={p} />
+            ))}
+          </div>
+        </section>
+
+        {/* Rayon 04 : Accessoires & Confort */}
+        <section id="accessoires" className="scroll-mt-24 rounded-3xl bg-white p-5 sm:p-8 border-2 border-amber-200/90 shadow-sm space-y-6">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div>
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200 text-xs font-bold mb-2">
+                <Sparkles className="w-3.5 h-3.5" />
+                <span>04 / Boutique Accessoires &amp; Confort</span>
+              </div>
+              <h2 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">
+                Tapis de Marche, Claviers Ergo, Lampes &amp; Visio
+              </h2>
+            </div>
+            <Link
+              href="/categorie/accessoires-ergonomie"
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-amber-600 hover:bg-amber-700 text-white text-xs font-extrabold transition-colors shadow-xs shrink-0 self-start sm:self-auto"
+            >
+              <span>Voir les {accessoiresProducts.length} accessoires</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {accessoiresProducts.slice(0, 6).map((p) => (
+              <ProductCard key={p.id} product={p} />
+            ))}
+          </div>
+        </section>
+      </div>
 
       {/* Guides & Comparatifs Section */}
       <section className="py-12 px-4 sm:px-6 max-w-6xl mx-auto bg-white rounded-3xl border border-slate-200 p-6 sm:p-10 mb-12 shadow-xs">
