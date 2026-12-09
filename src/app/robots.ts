@@ -9,7 +9,7 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/api/"],
+        disallow: ["/api/", "/cdn-cgi/"],
       },
       {
         // Explicitly welcome AI Search Bots (ChatGPT Search, Perplexity, Claude, Apple Intelligence)
@@ -24,7 +24,7 @@ export default function robots(): MetadataRoute.Robots {
           "Bingbot",
         ],
         allow: ["/", "/llms.txt", "/llms-full.txt"],
-        disallow: ["/api/"],
+        disallow: ["/api/", "/cdn-cgi/"],
       },
     ],
     sitemap: `${SITE_CONFIG.domain}/sitemap.xml`,

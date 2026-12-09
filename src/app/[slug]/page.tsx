@@ -95,7 +95,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       images: [ogImageUrl],
     },
     robots: {
-      index: true,
+      index: false,
       follow: true,
     },
   };
