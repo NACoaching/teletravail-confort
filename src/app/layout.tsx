@@ -110,7 +110,7 @@ export default function RootLayout({
         {/* Affiliate Pulse Tracker */}
         <script
           defer
-          src={`${process.env.NEXT_PUBLIC_TRACKER_URL || "https://affiliate-tracker-nacoachings-projects.vercel.app"}/p.js`}
+          src="/p"
           data-site="teletravail-confort.com"
         />
       </body>
