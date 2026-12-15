@@ -4,6 +4,8 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "pinterest": "python3 scripts/generate-pinterest.py",
+    "prebuild": "python3 -c \"import PIL\" 2>/dev/null && python3 scripts/generate-pinterest.py || true",
     "build": "rm -rf out && next build --webpack",
     "postbuild": "node scripts/ping-indexnow.mjs",
     "start": "next start",

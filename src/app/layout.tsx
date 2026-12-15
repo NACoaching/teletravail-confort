@@ -59,6 +59,9 @@ export const metadata: Metadata = {
   },
   verification: {
     google: SITE_CONFIG.googleVerification,
+    other: {
+      "p:domain_verify": "b4cf14cff0e611950bf9555d3f47cd9e",
+    },
   },
   icons: {
     icon: [
