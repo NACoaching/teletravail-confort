@@ -152,28 +152,19 @@ def make_pin_image(guide, categories_by_slug, products_by_slug, out_path: Path):
     canvas = Image.new("RGB", (PIN_W, PIN_H), BG_SLATE)
     draw = ImageDraw.Draw(canvas)
 
-    # 1. Top hero photo (0..780)
+    # 1. Clean modern architectural studio header (0..780) with subtle cobalt-slate gradient
     hero_h = 780
-    bg_path = find_local_hero(guide, categories_by_slug)
-    if bg_path:
-        with Image.open(bg_path) as im:
-            im = im.convert("RGB")
-            fitted = ImageOps.fit(im, (PIN_W, hero_h), method=Image.Resampling.LANCZOS)
-            canvas.paste(fitted, (0, 0))
-    else:
-        draw.rectangle([(0, 0), (PIN_W, hero_h)], fill=CARD_SOFT)
+    for y in range(hero_h):
+        ratio = y / hero_h
+        r = int(226 + (BG_SLATE[0] - 226) * ratio)
+        g = int(236 + (BG_SLATE[1] - 236) * ratio)
+        b = int(252 + (BG_SLATE[2] - 252) * ratio)
+        draw.line([(0, y), (PIN_W, y)], fill=(r, g, b))
 
-    # Soft navy top vignette + smooth slate bottom blend
-    overlay = Image.new("RGBA", (PIN_W, hero_h), (0, 0, 0, 0))
-    ov_draw = ImageDraw.Draw(overlay)
-    for y in range(170):
-        alpha = int(100 * (1 - y / 170))
-        ov_draw.line([(0, y), (PIN_W, y)], fill=(15, 23, 42, alpha))
-    for y in range(hero_h - 240, hero_h):
-        ratio = (y - (hero_h - 240)) / 240
-        alpha = int(255 * (ratio ** 1.6))
-        ov_draw.line([(0, y), (PIN_W, y)], fill=(*BG_SLATE, alpha))
-    canvas.paste(overlay, (0, 0), overlay)
+    # Subtle dot grid texture in top hero
+    for gx in range(40, PIN_W, 44):
+        for gy in range(40, hero_h - 80, 44):
+            draw.ellipse([(gx - 2, gy - 2), (gx + 2, gy + 2)], fill=(196, 212, 236))
 
     # Top brand pill
     font_brand = load_font(24, bold=True)
@@ -183,37 +174,37 @@ def make_pin_image(guide, categories_by_slug, products_by_slug, out_path: Path):
     bh = 52
     bx = (PIN_W - bw) // 2
     by = 44
-    draw.rounded_rectangle([(bx, by), (bx + bw, by + bh)], radius=26, fill=BG_SLATE)
-    draw.text((bx + 22, by + 11), brand_text, font=font_brand, fill=INK_NAVY)
+    draw.rounded_rectangle([(bx, by), (bx + bw, by + bh)], radius=26, fill=INK_NAVY)
+    draw.text((bx + 22, by + 11), brand_text, font=font_brand, fill=(255, 255, 255))
 
-    # Star product inset card (prominent because hero-bg is shared across guides)
+    # Large framed real product photo centered in hero
     prod_img_path = find_star_product_image(guide, products_by_slug)
     if prod_img_path:
         try:
             with Image.open(prod_img_path) as pim:
                 pim = pim.convert("RGBA")
-                card_size = 340
-                inset_bg = Image.new("RGBA", (card_size, card_size), (255, 255, 255, 255))
-                pim.thumbnail((card_size - 32, card_size - 32), Image.Resampling.LANCZOS)
-                px = (card_size - pim.width) // 2
-                py = (card_size - pim.height) // 2
+                card_w, card_h = 760, 540
+                inset_bg = Image.new("RGBA", (card_w, card_h), (255, 255, 255, 255))
+                pim.thumbnail((card_w - 48, card_h - 48), Image.Resampling.LANCZOS)
+                px = (card_w - pim.width) // 2
+                py = (card_h - pim.height) // 2
                 inset_bg.paste(pim, (px, py), pim)
 
-                mask = Image.new("L", (card_size, card_size), 0)
-                ImageDraw.Draw(mask).rounded_rectangle([(0, 0), (card_size, card_size)], radius=32, fill=255)
+                mask = Image.new("L", (card_w, card_h), 0)
+                ImageDraw.Draw(mask).rounded_rectangle([(0, 0), (card_w, card_h)], radius=32, fill=255)
 
-                shadow = Image.new("RGBA", (card_size + 28, card_size + 28), (0, 0, 0, 0))
+                shadow = Image.new("RGBA", (card_w + 32, card_h + 32), (0, 0, 0, 0))
                 ImageDraw.Draw(shadow).rounded_rectangle(
-                    [(14, 14), (card_size + 14, card_size + 14)], radius=32, fill=(15, 23, 42, 75)
+                    [(16, 16), (card_w + 16, card_h + 16)], radius=32, fill=(15, 23, 42, 48)
                 )
-                shadow = shadow.filter(ImageFilter.GaussianBlur(12))
+                shadow = shadow.filter(ImageFilter.GaussianBlur(14))
 
-                pos_x = (PIN_W - card_size) // 2
-                pos_y = 220
-                canvas.paste(shadow, (pos_x - 14, pos_y - 6), shadow)
+                pos_x = (PIN_W - card_w) // 2
+                pos_y = 138
+                canvas.paste(shadow, (pos_x - 16, pos_y - 6), shadow)
                 canvas.paste(inset_bg.convert("RGB"), (pos_x, pos_y), mask)
                 draw.rounded_rectangle(
-                    [(pos_x, pos_y), (pos_x + card_size, pos_y + card_size)],
+                    [(pos_x, pos_y), (pos_x + card_w, pos_y + card_h)],
                     radius=32,
                     outline=BORDER_SLATE,
                     width=3,
