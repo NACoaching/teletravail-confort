@@ -29,18 +29,6 @@ export const metadata: Metadata = {
     template: `%s | ${SITE_CONFIG.name}`,
   },
   description: SITE_CONFIG.shortDescription,
-  keywords: [
-    "télétravail",
-    "bureau assis debout",
-    "chaise ergonomique",
-    "bureau electrique",
-    "bras ecran pc",
-    "screenbar",
-    "ergonomie bureau",
-    "home office",
-    "amenagement teletravail",
-    "setup bureau",
-  ],
   authors: [{ name: SITE_CONFIG.author }],
   creator: SITE_CONFIG.publisher,
   openGraph: {
@@ -98,8 +86,6 @@ export default function RootLayout({
         <link rel="alternate" type="text/markdown" href="/llms.txt" title="LLM Context" />
 
         {/* Amazon Preconnect & DNS Prefetch pour clics instantanés */}
-        <link rel="preconnect" href="https://m.media-amazon.com" />
-        <link rel="dns-prefetch" href="https://m.media-amazon.com" />
         <link rel="preconnect" href="https://www.amazon.fr" />
         <link rel="dns-prefetch" href="https://www.amazon.fr" />
       </head>

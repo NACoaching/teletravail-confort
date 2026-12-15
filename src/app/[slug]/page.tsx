@@ -64,14 +64,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: pageTitle,
     description: cleanDesc,
-    keywords: [
-      `${shortName} avis`,
-      `${shortName} test`,
-      `${shortName} prix`,
-      `${product.brand}`,
-      product.categorySlug,
-      "matériel télétravail bureau ergonomie 2026",
-    ],
     alternates: {
       canonical: `${SITE_CONFIG.domain}/${product.slug}`,
     },
@@ -144,54 +136,6 @@ export default async function ProductDetailPage({ params }: Props) {
     brand: {
       "@type": "Brand",
       name: product.brand,
-    },
-    review: {
-      "@type": "Review",
-      author: {
-        "@type": "Person",
-        name: SITE_CONFIG.author,
-        jobTitle: SITE_CONFIG.authorRole,
-      },
-      publisher: {
-        "@type": "Organization",
-        name: SITE_CONFIG.name,
-      },
-      datePublished: product.updatedAt || "2026-11-24",
-      reviewBody: product.verdict,
-      ...(typeof product.rating === "number"
-        ? {
-            reviewRating: {
-              "@type": "Rating",
-              ratingValue: product.rating,
-              bestRating: 5,
-              worstRating: 1,
-            },
-          }
-        : {}),
-      ...(product.pros?.length
-        ? {
-            positiveNotes: {
-              "@type": "ItemList",
-              itemListElement: product.pros.map((pro, idx) => ({
-                "@type": "ListItem",
-                position: idx + 1,
-                name: pro,
-              })),
-            },
-          }
-        : {}),
-      ...(product.cons?.length
-        ? {
-            negativeNotes: {
-              "@type": "ItemList",
-              itemListElement: product.cons.map((con, idx) => ({
-                "@type": "ListItem",
-                position: idx + 1,
-                name: con,
-              })),
-            },
-          }
-        : {}),
     },
   };
 
@@ -377,11 +321,11 @@ export default async function ProductDetailPage({ params }: Props) {
       {/* E-E-A-T Scorecard (Synthèse Ergonomique) */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 p-5 rounded-3xl bg-[#faf5ed] border-2 border-[#eadfd3]">
         <div className="text-center p-3 rounded-2xl bg-white border border-[#eadfd3]">
-          <div className="text-[10px] font-bold uppercase text-[#8c786c]">Note Globale</div>
-          <div className="titre text-lg font-bold text-blue-600">
-            {Number(product.rating || 4.4).toFixed(1)} / 5
+          <div className="text-[10px] font-bold uppercase text-[#8c786c]">Positionnement</div>
+          <div className="titre text-sm sm:text-base font-bold text-blue-600 truncate">
+            {product.badge || "Sélection ergonomie"}
           </div>
-          <div className="text-[10px] text-[#5a493e]">Évaluation ergonomie</div>
+          <div className="text-[10px] text-[#5a493e]">Rôle dans la gamme</div>
         </div>
         <div className="text-center p-3 rounded-2xl bg-white border border-[#eadfd3]">
           <div className="text-[10px] font-bold uppercase text-[#8c786c]">Marque</div>

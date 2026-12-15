@@ -58,12 +58,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: pageTitle,
     description: cleanDesc,
-    keywords: [
-      guide.title,
-      guide.categorySlug,
-      "comparatif équipement télétravail",
-      "guide achat bureau assis debout chaise ergonomique",
-    ],
     alternates: {
       canonical: `${SITE_CONFIG.domain}/guides/${guide.slug}`,
     },
