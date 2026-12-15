@@ -1,4 +1,5 @@
 import React from "react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import {
@@ -21,6 +22,12 @@ import ProductCard from "@/components/ProductCard";
 import AffiliateDisclaimer from "@/components/AffiliateDisclaimer";
 import CraftDoodles from "@/components/CraftDoodles";
 import { SITE_CONFIG } from "@/config/site";
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: null,
+  },
+};
 
 export default function HomePage() {
   const bureauxProducts = products.filter((p) => p.categorySlug === "bureaux-assis-debout");
@@ -147,6 +154,7 @@ export default function HomePage() {
 
   return (
     <div className="relative overflow-hidden min-h-screen text-slate-900 craft-dot-pattern">
+      <link rel="canonical" href={`${SITE_CONFIG.domain}/`} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdHome) }}
