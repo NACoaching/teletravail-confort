@@ -7,6 +7,9 @@
 /guides/accessoires-indispensables-ergonomie-teletravail-screenbar-souris-verticale /categorie/accessoires-ergonomie 301
 /categorie/fauteuils-ergonomiques /categorie/chaises-ergonomiques 301
 
+# Redirections produits remplacés (301)
+/anker-souris-verticale-ergonomique-sans-fil /abauoat-souris-verticale-ergonomique-sans-fil 301
+
 # Redirections génériques permanentes (301)
 /articles/* /guides 301
 /produit/* /:splat 301

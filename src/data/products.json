@@ -904,42 +904,42 @@
     "updatedAt": "2026-11-24"
   },
   {
-    "id": "anker-souris-verticale-ergonomique-sans-fil",
-    "slug": "anker-souris-verticale-ergonomique-sans-fil",
-    "title": "Anker Souris Verticale Ergonomique : La Solution N°1 Petit Prix Contre le Canal Carpien",
-    "brand": "Anker",
+    "id": "abauoat-souris-verticale-ergonomique-sans-fil",
+    "slug": "abauoat-souris-verticale-ergonomique-sans-fil",
+    "title": "Abauoat Souris Verticale Ergonomique Rechargeable : La Solution Petit Prix Contre le Canal Carpien",
+    "brand": "Abauoat",
     "categorySlug": "accessoires-ergonomie",
     "subCategory": "souris-ergonomiques",
     "subCategoryLabel": "Souris Ergonomiques",
     "badge": "Référence Ergonomique",
-    "tagline": "Position poignée de main neutre à moins de 20 € pour supprimer les torsions de l avant-bras.",
-    "description": "Avec plus de 52 000 évaluations positives, la souris verticale sans fil Anker est l arme absolue pour soulager le poignet sans se ruiner. En redressant la main dans un angle vertical naturel, elle neutralise la torsion permanente des os de l avant-bras (pronation) imposée par les souris plates. Elle offre 5 boutons réactifs dont des raccourcis Suivant/Précédent très pratiques au quotidien.",
+    "tagline": "Position poignée de main neutre et batterie rechargeable sous les 20 € pour supprimer les torsions de l'avant-bras.",
+    "description": "Avec plus de 8 800 évaluations sur Amazon, la souris verticale sans fil rechargeable Abauoat est une option accessible pour soulager le poignet sans se ruiner. En redressant la main dans un angle vertical naturel, elle limite la torsion permanente des os de l'avant-bras (pronation) imposée par les souris plates. Elle combine une batterie rechargeable intégrée, un capteur optique 3 paliers (800 / 1200 / 1600 DPI) et 5 boutons dont les raccourcis Suivant/Précédent.",
     "priceRange": "€",
-    "priceIndication": "17 € - 22 €",
-    "rating": 4.3,
-    "reviewCount": 52548,
-    "affiliateUrl": "https://link.amazon/B0hAscBvK",
-    "imageUrl": "/products/anker-souris-verticale-ergonomique-sans-fil.webp",
+    "priceIndication": "15 € - 20 €",
+    "rating": 4.2,
+    "reviewCount": 8823,
+    "affiliateUrl": "https://link.amazon/B0grrfHmv",
+    "imageUrl": "/products/abauoat-souris-verticale-ergonomique-sans-fil.webp",
     "pros": [
-      "Tarif imbattable sous la barre des 20 € pour essayer l ergonomie verticale",
-      "Soulagement quasi immédiat des tensions musculaires de la main et du poignet",
+      "Tarif très accessible sous la barre des 20 € pour découvrir l'ergonomie verticale",
+      "Batterie rechargeable intégrée par câble USB (plus besoin de piles AAA)",
       "Sensibilité réglable à la volée sur 3 niveaux (800 / 1200 / 1600 DPI)",
-      "Boutons latéraux facilitant la navigation web et bureautique"
+      "5 boutons réactifs dont raccourcis latéraux Suivant/Précédent, compatible PC et Mac"
     ],
     "cons": [
       "Réservée uniquement aux droitiers",
-      "Fonctionne à piles AAA (non fournies) et non sur batterie rechargeable"
+      "Connexion sans fil 2,4 GHz via récepteur USB uniquement (pas de Bluetooth multi-appareils)"
     ],
     "features": {
-      "Type de prise": "Verticale ergonomique en poignée de main",
+      "Type de prise": "Verticale ergonomique en poignée de main (droitiers)",
       "Capteur optique": "800 / 1200 / 1600 DPI avec sélecteur dédié",
-      "Connectique": "Sans fil 2.4 GHz avec nano-récepteur USB",
-      "Alimentation": "2 piles AAA avec mode veille automatique éco-énergie",
-      "Dimensions / Poids": "120 x 62 x 74 mm / 95 g"
+      "Connectique": "Sans fil 2,4 GHz avec nano-récepteur USB (PC / Mac)",
+      "Alimentation": "Batterie rechargeable intégrée avec câble USB fourni",
+      "Boutons": "5 boutons dont raccourcis latéraux Suivant / Précédent"
     },
-    "targetAudience": "Toute personne ressentant des picotements au poignet qui veut tester l efficacité d une souris ergonomique à moindre coût.",
-    "verdict": "Un rapport soulagement/prix indétrônable : indispensable pour franchir le pas de la souris ergonomique sans risque financier.",
-    "updatedAt": "2026-11-24"
+    "targetAudience": "Toute personne ressentant des tensions au poignet qui veut tester l'efficacité d'une souris verticale rechargeable à moindre coût.",
+    "verdict": "Un rapport confort/prix très compétitif sous les 20 €, avec l'avantage d'une batterie rechargeable pour franchir le pas de la prise verticale sans risque financier.",
+    "updatedAt": "2026-12-17"
   },
   {
     "id": "logitech-mx-vertical-souris-ergonomique-sans-fil",
