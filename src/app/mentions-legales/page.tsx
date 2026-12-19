@@ -7,6 +7,10 @@ import { SITE_CONFIG } from "@/config/site";
 export const metadata = {
   title: "Mentions Légales, RGPD & Contact",
   description: `Mentions légales, politique de confidentialité RGPD, cookies, contact et transparence sur l'affiliation de ${SITE_CONFIG.name}.`,
+  robots: {
+    index: false,
+    follow: true,
+  },
   alternates: {
     canonical: `${SITE_CONFIG.domain}/mentions-legales`,
   },
@@ -60,7 +64,14 @@ export default function MentionsLegalesPage() {
         <section>
           <h2 className="titre text-lg font-bold text-[#3d2f2a] mb-2">1. Éditeur du site & Contact</h2>
           <p>
-            Le site <strong>{SITE_CONFIG.name}</strong> ({SITE_CONFIG.domain}) est un média indépendant d&apos;information et de guides d&apos;achat édité par {SITE_CONFIG.publisher}.
+            Le site <strong>{SITE_CONFIG.name}</strong> ({SITE_CONFIG.domain}) est un média indépendant d&apos;information et de guides d&apos;achat consacré à l&apos;ergonomie et au télétravail, édité par <strong>Nolwen Albanesi – Entrepreneur Individuel (EI)</strong>.
+          </p>
+          <p className="mt-2">
+            Directeur de publication : Nolwen Albanesi<br />
+            SIRET : 991 351 032 00024 (SIREN : 991 351 032)<br />
+            Domiciliation : 63500 Orbeil, France<br />
+            Contact : <a href={`mailto:${SITE_CONFIG.contactEmail}`} className="font-semibold text-blue-600 hover:underline">{SITE_CONFIG.contactEmail}</a> — ou via la{" "}
+            <Link href="/contact" className="font-semibold text-blue-600 hover:underline">page Contact</Link>.
           </p>
           <ContactForm defaultEmail={SITE_CONFIG.contactEmail} />
         </section>

@@ -99,6 +99,9 @@ export default function Footer() {
               <Link href="/mentions-legales" className="hover:text-white transition">
                 Mentions Légales & Cookies
               </Link>
+              <Link href="/contact" className="hover:text-white transition">
+                Contact & Éditeur
+              </Link>
               <Link href="/a-propos" className="hover:text-white transition">
                 À Propos & Méthodologie de Test
               </Link>
