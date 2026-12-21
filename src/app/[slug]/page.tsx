@@ -118,27 +118,6 @@ export default async function ProductDetailPage({ params }: Props) {
   const category = getCategoryBySlug(product.categorySlug);
   const categoryName = category?.name || product.categorySlug;
 
-  // Identifiant SKU (max 50 caractères)
-  const rawSku = (product.amazonAsin || product.id || product.slug || "SKU").trim();
-  const safeSku = rawSku.length > 50 ? rawSku.slice(0, 50).replace(/-+$/, "") : rawSku;
-
-  // JSON-LD Structured Data (Google Product Reviews & Rich Results Compliant)
-  const jsonLdProduct = {
-    "@context": "https://schema.org",
-    "@type": "Product",
-    name: product.title,
-    image: product.imageUrl.startsWith("http")
-      ? product.imageUrl
-      : `${SITE_CONFIG.domain}${product.imageUrl}`,
-    description: product.description,
-    sku: safeSku,
-    mpn: safeSku,
-    brand: {
-      "@type": "Brand",
-      name: product.brand,
-    },
-  };
-
   const jsonLdBreadcrumb = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -186,11 +165,7 @@ export default async function ProductDetailPage({ params }: Props) {
 
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 py-8 pb-24 md:pb-8 space-y-8">
-      {/* JSON-LD Rich Snippets */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdProduct) }}
-      />
+      {/* JSON-LD BreadcrumbList */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdBreadcrumb) }}

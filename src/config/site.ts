@@ -10,11 +10,12 @@ export const SITE_CONFIG = {
   shortDescription:
     "Guides d'achat et comparatifs indépendants pour aménager votre bureau de télétravail : bureaux assis-debout, chaises ergonomiques, bras d'écrans et anti-TMS.",
 
-  // Identité éditoriale & E-E-A-T
-  author: "Maxime Girard",
-  authorRole: "Consultant Ergonomie Posturale & Home-Office",
-  authorBio: "Télétravailleur longue distance depuis 7 ans et passionné d'ergonomie biomécanique, Maxime évalue bureaux assis-debout, assises dynamiques et accessoires pour éliminer les douleurs de posture et préserver la santé au travail.",
-  publisher: "Télétravail Confort Média",
+  // Identité éditoriale réelle & vérifiable (E-E-A-T)
+  author: "Nolwen Albanesi",
+  authorRole: "Éditeur indépendant (EI) — Télétravail Confort",
+  authorBio:
+    "Éditeur indépendant de Télétravail Confort (EI, SIRET 991 351 032 00024). J'analyse les fiches techniques constructeurs (charges admissibles, courses de réglage en hauteur, mécanismes synchrones, normes EN 1335 / BIFMA) et les retours d'usage pour aider les télétravailleurs à aménager un poste durable.",
+  publisher: "Télétravail Confort",
   foundingYear: 2026,
 
   // Contact & Support

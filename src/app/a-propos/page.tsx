@@ -172,23 +172,36 @@ export default function AProposPage() {
         </div>
       </section>
 
-            {/* Équipe Éditoriale & Auteur Référent */}
-      <section className="max-w-4xl mx-auto px-4 sm:px-6 pb-12">
+      {/* Éditeur Réel & Transparence Méthodologique */}
+      <section className="max-w-4xl mx-auto px-4 sm:px-6 pb-12 space-y-6">
         <div className="bg-white rounded-3xl border border-slate-200/90 p-6 sm:p-8 shadow-xs space-y-6">
           <div className="flex items-center gap-2 text-xs font-bold text-blue-600 uppercase tracking-wider">
             <Award className="w-4 h-4" />
-            <span>Expertise &amp; Responsabilité Éditoriale</span>
+            <span>Éditeur Réel &amp; Responsabilité Éditoriale</span>
           </div>
           <div className="flex flex-col sm:flex-row items-start sm:items-center gap-5">
             <div className="w-16 h-16 rounded-2xl bg-blue-100 text-blue-700 flex items-center justify-center text-2xl font-black shrink-0">
-              MG
+              NA
             </div>
-            <div className="space-y-1">
+            <div className="space-y-1.5">
               <h3 className="text-xl font-bold text-slate-900">{SITE_CONFIG.author}</h3>
-              <p className="text-xs font-semibold text-blue-700">{(SITE_CONFIG as any).authorRole}</p>
-              <p className="text-sm text-slate-600 leading-relaxed pt-1">{(SITE_CONFIG as any).authorBio}</p>
+              <p className="text-xs font-semibold text-blue-700">{SITE_CONFIG.authorRole}</p>
+              <p className="text-sm text-slate-600 leading-relaxed pt-1">{SITE_CONFIG.authorBio}</p>
+              <p className="text-xs text-slate-500 pt-1">
+                Entreprise Individuelle (EI) · SIRET <strong>991 351 032 00024</strong> · 63500 Orbeil, France ·{" "}
+                <Link href="/contact" className="text-blue-600 font-semibold hover:underline">
+                  Contacter l&apos;éditeur
+                </Link>{" "}
+                ·{" "}
+                <Link href="/mentions-legales" className="text-blue-600 font-semibold hover:underline">
+                  Mentions légales
+                </Link>
+              </p>
             </div>
           </div>
+          <p className="text-xs sm:text-sm text-slate-600 leading-relaxed pt-3 border-t border-slate-100">
+            <strong>Méthode &amp; transparence IA :</strong> {SITE_CONFIG.name} ne prétend pas disposer d&apos;un laboratoire biomécanique ni délivrer de conseils médicaux. Nos comparatifs s&apos;appuient sur les fiches techniques vérifiables des constructeurs (charges, courses de réglage, normes EN 1335 / BIFMA) et les retours d&apos;utilisateurs. Pour structurer les tableaux et relire les guides, l&apos;éditeur s&apos;appuie ponctuellement sur des outils d&apos;assistance éditoriale et d&apos;IA, chaque publication restant relue et assumée par l&apos;éditeur (0 note inventée, 0 prix Amazon figé).
+          </p>
         </div>
       </section>
 

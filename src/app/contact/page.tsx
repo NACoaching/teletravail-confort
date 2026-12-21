@@ -6,7 +6,7 @@ import type { Metadata } from "next";
 import { SITE_CONFIG } from "@/config/site";
 
 export const metadata: Metadata = {
-  title: "Contact — Télétravail Confort",
+  title: "Contact",
   description: `Une question sur un bureau assis-debout, une chaise ergonomique ou une mise à jour produit ? Écrivez à Nolwen Albanesi, éditeur de ${SITE_CONFIG.name}.`,
   alternates: {
     canonical: `${SITE_CONFIG.domain}/contact`,

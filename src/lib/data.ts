@@ -3,10 +3,11 @@ import productsData from "@/data/products.json";
 import guidesData from "@/data/guides.json";
 import { ProductCategory, Product, Guide } from "./types";
 
+import { SITE_CONFIG } from "@/config/site";
+
 export function replaceDatePlaceholders(str?: string): string {
   if (!str) return "";
-  const currentYear = new Date().getFullYear().toString();
-  return str.replace(/\{year\}/g, currentYear);
+  return str.replace(/\{year\}/g, String(SITE_CONFIG.foundingYear));
 }
 
 export const categories: ProductCategory[] = categoriesData as ProductCategory[];
