@@ -62,6 +62,7 @@ export default function AProposPage() {
             "@type": "Organization",
             name: SITE_CONFIG.name,
             url: SITE_CONFIG.domain,
+            sameAs: [SITE_CONFIG.social.pinterest],
           },
         },
       },

@@ -69,6 +69,7 @@ export default function HomePage() {
         "@id": `${SITE_CONFIG.domain}/#organization`,
         name: SITE_CONFIG.name,
         url: SITE_CONFIG.domain,
+        sameAs: [SITE_CONFIG.social.pinterest],
         logo: {
           "@type": "ImageObject",
           url: `${SITE_CONFIG.domain}/icon-512.png`,

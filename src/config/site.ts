@@ -21,6 +21,11 @@ export const SITE_CONFIG = {
   // Contact & Support
   contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "contact@teletravail-confort.com",
 
+  // Profils sociaux officiels (corroboration d'entité Organization.sameAs)
+  social: {
+    pinterest: "https://fr.pinterest.com/teletravailconfort/",
+  },
+
   // Programme Partenaires Amazon
   amazonTag: process.env.NEXT_PUBLIC_AMAZON_TAG || "t351l351-travail-confort-21",
   amazonMarketplace: "amazon.fr",
