@@ -9,6 +9,8 @@
 
 # Redirections produits remplacés (301)
 /anker-souris-verticale-ergonomique-sans-fil /abauoat-souris-verticale-ergonomique-sans-fil 301
+/xiaomi-mi-computer-monitor-light-bar-1s-screenbar /categorie/accessoires-ergonomie 301
+/huanuo-bras-articule-double-ecran-pc-verin-gaz /categorie/supports-bras-ecrans 301
 
 # Redirections génériques permanentes (301)
 /articles/* /guides 301
